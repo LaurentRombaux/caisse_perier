@@ -142,9 +142,9 @@
   <header>
     <div>
       <h1>🏢 Cars Périer</h1>
-      <p>Contrôle de caisse mensuel — Nomad &amp; CSA (fond commun)</p>
+      <p>Contrôle de caisse mensuel — Nomad & CSA (fond commun)</p>
     </div>
-    <div id="saveIndicator">💾 Chargement…</div>
+    <div id="saveIndicator">💾 Initialisation…</div>
   </header>
 
   <div class="banner no-print">
@@ -383,9 +383,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = 'carsPerier_caisse_v4';
-const OLD_KEY_V3 = 'carsPerier_caisse_v3';
-const OLD_KEY_V2 = 'carsPerier_caisse_v2';
+const STORAGE_KEY = 'carsPerier_caisse';
 const NOM_ENTREPRISE = 'Cars Périer';
 const FOND_DEFAUT = 10;
 const MAX_TICKETS_CONSERVES = 4;
@@ -393,78 +391,33 @@ const MAX_TICKETS_CONSERVES = 4;
 const BILLETS = [100, 50, 20, 10, 5];
 const PIECES = [2, 1, 0.50, 0.20, 0.10, 0.05, 0.02, 0.01];
 
-let appData = {
-  currentMonth: new Date().toISOString().slice(0,7),
-  responsable: '',
-  currentData: {
-    fondDepart: FOND_DEFAUT,
-    journees: [], // { date, especeNomad, cbNomad, especeCSA, cbCSA }
-    comptage: { billets: {}, pieces: {} }
-  },
-  historique: {},
-  lastSave: null
-};
+function createEmptyData() {
+  return {
+    currentMonth: new Date().toISOString().slice(0, 7),
+    responsable: '',
+    currentData: {
+      fondDepart: FOND_DEFAUT,
+      journees: [],
+      comptage: { billets: {}, pieces: {} }
+    },
+    historique: {},
+    lastSave: null
+  };
+}
 
+let appData = createEmptyData();
 let currentStep = 1;
 let selectedOptionIndex = 0;
 let saveTimer = null;
 
-function normaliserJournee(j) {
+function sanitizeJournee(j) {
   return {
-    date: j.date,
-    especeNomad: Number(j.especeNomad ?? j.espece ?? 0) || 0,
-    cbNomad: Number(j.cbNomad ?? j.cb ?? 0) || 0,
-    especeCSA: Number(j.especeCSA ?? 0) || 0,
-    cbCSA: Number(j.cbCSA ?? 0) || 0
+    date: String(j.date || ''),
+    especeNomad: Number(j.especeNomad) || 0,
+    cbNomad: Number(j.cbNomad) || 0,
+    especeCSA: Number(j.especeCSA) || 0,
+    cbCSA: Number(j.cbCSA) || 0
   };
-}
-
-function normaliserAppData(data) {
-  const out = Object.assign({
-    currentMonth: new Date().toISOString().slice(0,7),
-    responsable: '',
-    currentData: { fondDepart: FOND_DEFAUT, journees: [], comptage: { billets: {}, pieces: {} } },
-    historique: {},
-    lastSave: null
-  }, data || {});
-
-  out.currentData = Object.assign({ fondDepart: FOND_DEFAUT, journees: [], comptage: { billets: {}, pieces: {} } }, out.currentData || {});
-  out.currentData.comptage = Object.assign({ billets: {}, pieces: {} }, out.currentData.comptage || {});
-
-  if (Array.isArray(out.currentData.tickets) && !Array.isArray(out.currentData.journees)) {
-    const byDate = {};
-    out.currentData.tickets.forEach(t => {
-      if (!t.date) return;
-      if (!byDate[t.date]) byDate[t.date] = { date: t.date, especeNomad: 0, cbNomad: 0, especeCSA: 0, cbCSA: 0 };
-      if (t.paiement === 'espece') byDate[t.date].especeNomad += (t.montant || 0);
-      else byDate[t.date].cbNomad += (t.montant || 0);
-    });
-    out.currentData.journees = Object.values(byDate).sort((a,b) => a.date.localeCompare(b.date));
-    delete out.currentData.tickets;
-  } else {
-    out.currentData.journees = (out.currentData.journees || []).map(normaliserJournee).sort((a,b) => a.date.localeCompare(b.date));
-  }
-
-  if (out.historique && typeof out.historique === 'object') {
-    Object.keys(out.historique).forEach(k => {
-      const h = out.historique[k];
-      if (!h) return;
-      if (Array.isArray(h.tickets) && !Array.isArray(h.journees)) {
-        const bd = {};
-        h.tickets.forEach(t => {
-          if (!t.date) return;
-          if (!bd[t.date]) bd[t.date] = { date: t.date, especeNomad: 0, cbNomad: 0, especeCSA: 0, cbCSA: 0 };
-          if (t.paiement === 'espece') bd[t.date].especeNomad += (t.montant || 0);
-          else bd[t.date].cbNomad += (t.montant || 0);
-        });
-        h.journees = Object.values(bd).sort((a,b) => a.date.localeCompare(b.date));
-        delete h.tickets;
-      } else if (Array.isArray(h.journees)) {
-        h.journees = h.journees.map(normaliserJournee);
-      }
-    });
-  }
-  return out;
 }
 
 function saveData() {
@@ -484,33 +437,47 @@ function scheduleSave() {
 }
 
 function loadData() {
-  for (const key of [STORAGE_KEY, OLD_KEY_V3, OLD_KEY_V2]) {
-    const raw = localStorage.getItem(key);
-    if (!raw) continue;
-    try {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.currentMonth && parsed.currentData) {
-        appData = normaliserAppData(parsed);
-        if (key !== STORAGE_KEY) saveData();
-        return true;
-      }
-    } catch (e) { console.error('Load error on ' + key, e); }
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return false;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.currentMonth || !parsed.currentData) return false;
+    appData = {
+      currentMonth: String(parsed.currentMonth),
+      responsable: String(parsed.responsable || ''),
+      currentData: {
+        fondDepart: Number(parsed.currentData.fondDepart ?? FOND_DEFAUT) || 0,
+        journees: Array.isArray(parsed.currentData.journees)
+          ? parsed.currentData.journees.map(sanitizeJournee).filter(j => j.date).sort((a, b) => a.date.localeCompare(b.date))
+          : [],
+        comptage: {
+          billets: Object.assign({}, parsed.currentData.comptage && parsed.currentData.comptage.billets),
+          pieces: Object.assign({}, parsed.currentData.comptage && parsed.currentData.comptage.pieces)
+        }
+      },
+      historique: Object.assign({}, parsed.historique),
+      lastSave: parsed.lastSave || null
+    };
+    return true;
+  } catch (e) {
+    console.error('Load error:', e);
+    return false;
   }
-  return false;
 }
 
 function updateSaveIndicator() {
   const el = document.getElementById('saveIndicator');
+  if (!el) return;
   if (!appData.lastSave) {
-    el.textContent = '💾 Non sauvegardé';
-    el.style.background = 'rgba(220,38,38,0.25)';
+    el.textContent = '💾 Prêt (non sauvegardé)';
+    el.style.background = 'rgba(255,255,255,0.15)';
     return;
   }
   const d = new Date(appData.lastSave);
   const diffSec = Math.floor((new Date() - d) / 1000);
   const timeStr = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   if (diffSec < 10) el.textContent = '✅ Sauvegardé';
-  else if (diffSec < 3600) el.textContent = `✅ Sauvegardé il y a ${Math.floor(diffSec/60)} min`;
+  else if (diffSec < 3600) el.textContent = `✅ Sauvegardé il y a ${Math.floor(diffSec / 60)} min`;
   else el.textContent = `💾 Dernière sauvegarde : ${timeStr}`;
   el.style.background = 'rgba(255,255,255,0.15)';
 }
@@ -520,10 +487,10 @@ function formatEUR(n) {
 }
 function escHtml(str) {
   return String(str == null ? '' : str)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
+    .replace(/"/g, '"').replace(/'/g, ''');
 }
-function todayISO() { return new Date().toISOString().slice(0,10); }
+function todayISO() { return new Date().toISOString().slice(0, 10); }
 function formatDateLongue(iso) {
   if (!iso) return '';
   return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -544,25 +511,34 @@ function calculerTotaux(journees = appData.currentData.journees || []) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initBilletsPieces();
-  loadData();
-  document.getElementById('periode').value = appData.currentMonth;
-  document.getElementById('responsable').value = appData.responsable || '';
-  document.getElementById('fondCaisse').value = appData.currentData.fondDepart ?? FOND_DEFAUT;
-  document.getElementById('ticketDate').value = todayISO();
+  try {
+    initBilletsPieces();
+    loadData();
+    document.getElementById('periode').value = appData.currentMonth;
+    document.getElementById('responsable').value = appData.responsable || '';
+    document.getElementById('fondCaisse').value = appData.currentData.fondDepart ?? FOND_DEFAUT;
+    document.getElementById('ticketDate').value = todayISO();
 
-  document.querySelectorAll('.nbBillet').forEach(inp => {
-    inp.value = appData.currentData.comptage.billets[inp.dataset.valeur] || 0;
-  });
-  document.querySelectorAll('.nbPiece').forEach(inp => {
-    inp.value = appData.currentData.comptage.pieces[inp.dataset.valeur] || 0;
-  });
+    document.querySelectorAll('.nbBillet').forEach(inp => {
+      inp.value = appData.currentData.comptage.billets[inp.dataset.valeur] || 0;
+    });
+    document.querySelectorAll('.nbPiece').forEach(inp => {
+      inp.value = appData.currentData.comptage.pieces[inp.dataset.valeur] || 0;
+    });
 
-  renderJournees();
-  calculerTickets();
-  calculerComptage();
-  onDateChange();
-  updateSaveIndicator();
+    renderJournees();
+    calculerTickets();
+    calculerComptage();
+    onDateChange();
+    updateSaveIndicator();
+  } catch (err) {
+    console.error('Init error:', err);
+    const el = document.getElementById('saveIndicator');
+    if (el) {
+      el.textContent = '⚠️ Erreur init';
+      el.style.background = 'rgba(220,38,38,0.35)';
+    }
+  }
 
   setInterval(() => { if (appData.lastSave) updateSaveIndicator(); }, 60000);
 });
@@ -578,7 +554,7 @@ function initBilletsPieces() {
   });
   const bodyP = document.getElementById('bodyPieces');
   PIECES.forEach(v => {
-    const label = v >= 1 ? `${v} €` : `${Math.round(v*100)} c`;
+    const label = v >= 1 ? `${v} €` : `${Math.round(v * 100)} c`;
     const tr = document.createElement('tr');
     tr.innerHTML = `<td>${label}</td>
       <td><input type="number" min="0" step="1" value="0" class="nbPiece" data-valeur="${v}" oninput="calculerComptage()"></td>
@@ -666,7 +642,7 @@ function enregistrerJournee() {
   if (idx >= 0) appData.currentData.journees[idx] = journee;
   else {
     appData.currentData.journees.push(journee);
-    appData.currentData.journees.sort((a,b) => a.date.localeCompare(b.date));
+    appData.currentData.journees.sort((a, b) => a.date.localeCompare(b.date));
   }
 
   document.getElementById('ticketDate').value = todayISO();
@@ -767,7 +743,7 @@ function getEspeceDays() {
       especeTotal: (j.especeNomad || 0) + (j.especeCSA || 0)
     }))
     .filter(d => d.especeTotal > 0)
-    .sort((a,b) => a.date.localeCompare(b.date));
+    .sort((a, b) => a.date.localeCompare(b.date));
 }
 
 function calculerComptage() {
@@ -834,8 +810,8 @@ function genererPropositions() {
   const props = [];
   for (let i = 0; i <= maxConserves; i++) {
     const kept = i === 0 ? [] : days.slice(-i);
-    const totalNomad = kept.reduce((s,d) => s + d.especeNomad, 0);
-    const totalCSA = kept.reduce((s,d) => s + d.especeCSA, 0);
+    const totalNomad = kept.reduce((s, d) => s + d.especeNomad, 0);
+    const totalCSA = kept.reduce((s, d) => s + d.especeCSA, 0);
     const totalConserve = totalNomad + totalCSA;
     const fond = fondDepart + totalConserve;
     props.push({ nbKept: i, kept, totalNomad, totalCSA, totalConserve, fond, aRendre: compte - fond });
@@ -854,7 +830,7 @@ function renderPropositions(props) {
       : `Conserver ${p.nbKept} journée${p.nbKept > 1 ? 's' : ''} (${formatEUR(p.totalConserve)})`;
     return `
       <div class="prop-card ${selected ? 'selected' : ''}" onclick="selectionnerOption(${i})">
-        <div class="prop-title">Option ${i+1}</div>
+        <div class="prop-title">Option ${i + 1}</div>
         <div class="prop-fond">${formatEUR(p.fond)}</div>
         <div class="prop-sublabel">Fond commun</div>
         <div class="prop-kept">${keptLabel}</div>
@@ -964,7 +940,7 @@ function genererRapport() {
   let html = `
     <div class="rapport-header">
       <h1>🏢 ${escHtml(NOM_ENTREPRISE)}</h1>
-      <h2>Rapport de contrôle de caisse mensuel (Nomad &amp; CSA)</h2>
+      <h2>Rapport de contrôle de caisse mensuel (Nomad & CSA)</h2>
     </div>
     <div style="margin-bottom:20px; padding:16px; background:#f8fafc; border-radius:10px;">
       <div class="rapport-line"><span>Période</span><strong style="text-transform:capitalize;">${escHtml(periodeLabel)}</strong></div>
@@ -983,7 +959,7 @@ function genererRapport() {
   if (journees.length > 0) {
     html += `<table style="margin-top:12px; font-size:0.88rem;"><thead><tr><th>Date</th><th class="amount">Esp. Nomad</th><th class="amount">CB Nomad</th><th class="amount">Esp. CSA</th><th class="amount">CB CSA</th><th class="amount">Total</th></tr></thead><tbody>`;
     journees.forEach(j => {
-      const tot = (j.especeNomad||0) + (j.cbNomad||0) + (j.especeCSA||0) + (j.cbCSA||0);
+      const tot = (j.especeNomad || 0) + (j.cbNomad || 0) + (j.especeCSA || 0) + (j.cbCSA || 0);
       html += `<tr><td>${formatDateLongue(j.date)}</td><td class="amount">${formatEUR(j.especeNomad)}</td><td class="amount">${formatEUR(j.cbNomad)}</td><td class="amount">${formatEUR(j.especeCSA)}</td><td class="amount">${formatEUR(j.cbCSA)}</td><td class="amount">${formatEUR(tot)}</td></tr>`;
     });
     html += `</tbody></table>`;
@@ -993,7 +969,7 @@ function genererRapport() {
   html += `<table style="font-size:0.9rem;"><thead><tr><th>Type</th><th>Valeur</th><th>Nombre</th><th class="amount">Sous-total</th></tr></thead><tbody>`;
   detail.billets.forEach(b => html += `<tr><td>Billet</td><td>${b.valeur} €</td><td>${b.nb}</td><td class="amount">${formatEUR(b.total)}</td></tr>`);
   detail.pieces.forEach(p => {
-    const label = p.valeur >= 1 ? `${p.valeur} €` : `${Math.round(p.valeur*100)} c`;
+    const label = p.valeur >= 1 ? `${p.valeur} €` : `${Math.round(p.valeur * 100)} c`;
     html += `<tr><td>Pièce</td><td>${label}</td><td>${p.nb}</td><td class="amount">${formatEUR(p.total)}</td></tr>`);
   });
   if (detail.billets.length === 0 && detail.pieces.length === 0) {
@@ -1045,7 +1021,7 @@ function cloturerMois() {
   };
 
   const [y, m] = periode.split('-').map(Number);
-  const nextMonth = new Date(y, m, 1).toISOString().slice(0,7);
+  const nextMonth = new Date(y, m, 1).toISOString().slice(0, 7);
 
   appData.currentMonth = nextMonth;
   appData.currentData = { fondDepart: treso.fond, journees: [], comptage: { billets: {}, pieces: {} } };
@@ -1058,10 +1034,15 @@ function cloturerMois() {
 
 function rafraichirUI() {
   document.getElementById('periode').value = appData.currentMonth;
-  document.getElementById('responsable').value = '';
-  document.getElementById('fondCaisse').value = appData.currentData.fondDepart;
+  document.getElementById('responsable').value = appData.responsable || '';
+  document.getElementById('fondCaisse').value = appData.currentData.fondDepart ?? FOND_DEFAUT;
   document.getElementById('ticketDate').value = todayISO();
-  document.querySelectorAll('.nbBillet, .nbPiece').forEach(inp => inp.value = 0);
+  document.querySelectorAll('.nbBillet').forEach(inp => {
+    inp.value = appData.currentData.comptage.billets[inp.dataset.valeur] || 0;
+  });
+  document.querySelectorAll('.nbPiece').forEach(inp => {
+    inp.value = appData.currentData.comptage.pieces[inp.dataset.valeur] || 0;
+  });
   renderJournees();
   calculerTickets();
   calculerComptage();
@@ -1075,7 +1056,7 @@ function exporterJSON() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `cars-perier-caisse-v4-${appData.currentMonth}-${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `cars-perier-caisse-${appData.currentMonth}-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -1087,17 +1068,26 @@ function importerJSON(event) {
   reader.onload = (e) => {
     try {
       const parsed = JSON.parse(e.target.result);
-      if (!parsed.currentMonth || !parsed.currentData) throw new Error('Format invalide');
+      if (!parsed || !parsed.currentMonth || !parsed.currentData || !Array.isArray(parsed.currentData.journees)) {
+        throw new Error('Format invalide');
+      }
       if (!confirm(`Importer la sauvegarde (${parsed.currentMonth}) ? Les données actuelles seront remplacées.`)) return;
-      appData = normaliserAppData(parsed);
+      appData = {
+        currentMonth: String(parsed.currentMonth),
+        responsable: String(parsed.responsable || ''),
+        currentData: {
+          fondDepart: Number(parsed.currentData.fondDepart ?? FOND_DEFAUT) || 0,
+          journees: parsed.currentData.journees.map(sanitizeJournee).filter(j => j.date).sort((a, b) => a.date.localeCompare(b.date)),
+          comptage: {
+            billets: Object.assign({}, parsed.currentData.comptage && parsed.currentData.comptage.billets),
+            pieces: Object.assign({}, parsed.currentData.comptage && parsed.currentData.comptage.pieces)
+          }
+        },
+        historique: Object.assign({}, parsed.historique),
+        lastSave: parsed.lastSave || null
+      };
       saveData();
       rafraichirUI();
-      document.getElementById('responsable').value = appData.responsable || '';
-      document.querySelectorAll('.nbBillet').forEach(inp => inp.value = appData.currentData.comptage.billets[inp.dataset.valeur] || 0);
-      document.querySelectorAll('.nbPiece').forEach(inp => inp.value = appData.currentData.comptage.pieces[inp.dataset.valeur] || 0);
-      renderJournees();
-      calculerTickets();
-      calculerComptage();
       alert('✅ Sauvegarde importée.');
     } catch (err) {
       alert('⚠️ Fichier invalide : ' + err.message);
