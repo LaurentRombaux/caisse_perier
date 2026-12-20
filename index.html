@@ -94,7 +94,8 @@
 
   @media (max-width: 650px) { .saisie-form { grid-template-columns: 1fr; } }
 
-  .propositions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-top: 20px; }
+  /* === Cartes de propositions === */
+  .propositions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; margin-top: 20px; }
   .prop-card { position: relative; background: white; border: 2px solid var(--border); border-radius: 12px; padding: 18px 16px; cursor: pointer; transition: all 0.2s ease; text-align: center; }
   .prop-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37,99,235,0.15); }
   .prop-card.selected { border-color: var(--success); background: linear-gradient(135deg, #f0fdf4, #dcfce7); box-shadow: 0 4px 14px rgba(22,163,74,0.25); }
@@ -104,16 +105,37 @@
   .prop-fond { font-size: 1.6rem; font-weight: 800; color: var(--primary-dark); line-height: 1.1; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
   .prop-card.selected .prop-fond { color: #15803d; }
   .prop-sublabel { font-size: 0.72rem; color: var(--muted); margin-bottom: 10px; }
-  .prop-kept { font-size: 0.82rem; padding: 8px 6px; background: #f8fafc; border-radius: 6px; margin-bottom: 8px; color: var(--text); }
-  .prop-card.selected .prop-kept { background: rgba(255,255,255,0.7); }
+  .prop-kept { margin-bottom: 8px; }
+  .prop-kept-empty { padding: 10px 6px; color: var(--muted); font-style: italic; font-size: 0.8rem; text-align: center; background: #f8fafc; border-radius: 6px; }
+  .prop-day { background: #f8fafc; border-radius: 6px; padding: 8px 10px; margin-bottom: 5px; text-align: left; border-left: 3px solid #f59e0b; }
+  .prop-card.selected .prop-day { background: rgba(255,255,255,0.9); }
+  .prop-day-head { font-weight: 700; font-size: 0.82rem; color: #92400e; display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .prop-day-count { font-size: 0.68rem; font-weight: 700; background: #f59e0b; color: white; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+  .prop-day-lines { font-size: 0.75rem; color: #475569; line-height: 1.55; }
+  .prop-day-lines .cash { color: #15803d; font-weight: 600; }
+  .prop-day-lines .cb { color: var(--muted); }
+  .prop-day-lines .sep { color: #cbd5e1; margin: 0 3px; }
   .prop-rendre { font-size: 0.82rem; padding: 8px; border-radius: 6px; background: #eff6ff; color: var(--primary-dark); }
   .prop-card.selected .prop-rendre { background: white; color: var(--success); }
   .prop-rendre strong { display: block; font-size: 1rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
+  /* === Détail des journées conservées === */
   .detail-conserves { margin-top: 20px; background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #fcd34d; border-radius: 12px; padding: 20px; }
   .detail-conserves .title { font-weight: 700; font-size: 1rem; margin-bottom: 12px; color: #92400e; }
-  .detail-conserves .ticket-item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; background: white; border-radius: 8px; margin-bottom: 8px; font-size: 0.92rem; border-left: 3px solid #f59e0b; flex-wrap: wrap; }
-  .detail-conserves .ticket-item .ticket-num { font-weight: 700; color: #92400e; margin-right: 8px; }
+  .detail-conserves .rule-note { font-size: 0.82rem; background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 8px; padding: 8px 12px; color: #92400e; margin-bottom: 14px; }
+  .day-recap { background: white; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #f59e0b; overflow: hidden; }
+  .day-recap-head { padding: 10px 14px; background: #fffbeb; font-weight: 700; color: #92400e; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .day-recap-head .day-date { font-size: 0.95rem; }
+  .day-recap-head .day-count { font-size: 0.75rem; font-weight: 700; background: #f59e0b; color: white; padding: 2px 9px; border-radius: 10px; }
+  .day-recap-body { padding: 4px 14px 8px; }
+  .day-recap-line { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 0.9rem; border-bottom: 1px dashed #f1f5f9; gap: 10px; }
+  .day-recap-line:last-child { border-bottom: none; }
+  .day-recap-line .t-label { display: flex; align-items: center; gap: 6px; }
+  .day-recap-line .t-amount { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .day-recap-line.cash .t-amount { color: #15803d; }
+  .day-recap-line.cb { color: var(--muted); }
+  .day-recap-line.cb .t-amount { color: var(--muted); }
+  .day-recap-total { padding: 8px 14px; background: #f0fdf4; display: flex; justify-content: space-between; font-weight: 700; color: #15803d; border-top: 2px solid #bbf7d0; font-size: 0.88rem; }
   .detail-conserves .total-conserve { display: flex; justify-content: space-between; padding: 12px 14px; background: #fef3c7; border-radius: 8px; margin-top: 12px; font-weight: 700; border-top: 2px solid #f59e0b; }
   .detail-conserves .nouveau-fond-line { display: flex; justify-content: space-between; padding: 12px 14px; background: white; border-radius: 8px; margin-top: 8px; font-size: 0.9rem; color: #92400e; }
   .detail-conserves .montant-rendre-box { margin-top: 16px; padding: 18px; background: linear-gradient(135deg, #dcfce7, #bbf7d0); border: 2px solid var(--success); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
@@ -192,9 +214,9 @@
       <h2>Informations générales</h2>
       <div class="grid">
         <div class="field">
-          <label>Mois (fixé par la clôture précédente)</label>
-          <input type="month" id="periode" disabled>
-          <div class="hint">Le mois change automatiquement après la clôture.</div>
+          <label>Mois de contrôle (libre)</label>
+          <input type="month" id="periode" onchange="changerMois()">
+          <div class="hint">Vous pouvez choisir n'importe quel mois. Les journées saisies sont rattachées à ce mois.</div>
         </div>
         <div class="field">
           <label>Responsable de caisse</label>
@@ -237,7 +259,7 @@
         </div>
       </div>
       <div class="hint" style="margin-top:12px;">
-        💡 Chaque date est unique : si vous saisissez une date déjà existante, la journée sera mise à jour.
+        💡 Chaque date est unique : si vous saisissez une date déjà existante, la journée sera mise à jour. Aucune alerte si la date ne correspond pas au mois sélectionné.
       </div>
     </div>
 
@@ -321,14 +343,17 @@
         <div class="field">
           <label>Fond de caisse commun (€)</label>
           <input type="number" id="fondCaisse" step="0.01" min="0" value="10" oninput="calculerControle()">
-          <div class="hint">Commun aux caisses Nomad et CSA (habituellement 10 € ou issu de la clôture précédente).</div>
+          <div class="hint">Commun aux caisses Nomad et CSA. Après clôture, le fond revient à 10 € — les tickets conservés devront être re-saisis le mois suivant.</div>
         </div>
       </div>
     </div>
 
     <div class="card">
       <h2>💡 Choisissez votre fond de caisse commun pour le mois suivant</h2>
-      <p class="hint" style="margin-bottom: 8px;">Chaque proposition = <strong>fond commun de départ + les derniers tickets espèces (Nomad + CSA) conservés</strong>.</p>
+      <p class="hint" style="margin-bottom: 8px;">
+        Chaque proposition = <strong>fond commun de départ + les dernières journées espèces conservées</strong>.
+        ⚠️ <strong>Une journée se garde en entier</strong> — tous ses tickets sont conservés ensemble, jamais partiellement.
+      </p>
       <div class="propositions-grid" id="propositionsContainer"></div>
     </div>
 
@@ -368,8 +393,8 @@
     <div class="card no-print">
       <div class="cloture-box">
         <h3>🔒 Clôturer le mois et démarrer le suivant</h3>
-        <p>Le mois sera archivé, la liste des journées sera vidée,<br>et le nouveau fond de caisse commun sera reporté automatiquement.</p>
-        <button class="btn btn-success" style="font-size:1.05rem; padding:14px 28px;" onclick="cloturerMois()">🔒 Clôturer et démarrer le mois suivant</button>
+        <p>Le mois choisi ci-dessus sera archivé, la liste des journées sera vidée,<br>et le fond de caisse repassera à 10 € (les tickets conservés devront être re-saisis).</p>
+        <button class="btn btn-success" style="font-size:1.05rem; padding:14px 28px;" onclick="cloturerMois()">🔒 Clôturer le mois et démarrer le suivant</button>
       </div>
 
       <div class="btn-group" style="margin-top:20px;">
@@ -427,7 +452,11 @@ function saveData() {
     updateSaveIndicator();
   } catch (e) {
     console.error('Save error:', e);
-    alert('⚠️ Erreur de sauvegarde : ' + e.message);
+    const el = document.getElementById('saveIndicator');
+    if (el) {
+      el.textContent = '⚠️ Sauvegarde indisponible';
+      el.style.background = 'rgba(220,38,38,0.35)';
+    }
   }
 }
 
@@ -437,9 +466,9 @@ function scheduleSave() {
 }
 
 function loadData() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) return false;
   try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.currentMonth || !parsed.currentData) return false;
     appData = {
@@ -485,19 +514,37 @@ function updateSaveIndicator() {
 function formatEUR(n) {
   return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 }
+
 function escHtml(str) {
   return String(str == null ? '' : str)
-    .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
-    .replace(/"/g, '"').replace(/'/g, ''');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
-function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 function formatDateLongue(iso) {
   if (!iso) return '';
   return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
 }
+
 function formatDateCourte(iso) {
   if (!iso) return '';
   return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+function formatDateJJMM(iso) {
+  if (!iso) return '';
+  return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
 }
 
 function calculerTotaux(journees = appData.currentData.journees || []) {
@@ -510,7 +557,7 @@ function calculerTotaux(journees = appData.currentData.journees || []) {
   }, { especeNomad: 0, cbNomad: 0, especeCSA: 0, cbCSA: 0 });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
   try {
     initBilletsPieces();
     loadData();
@@ -539,12 +586,21 @@ document.addEventListener('DOMContentLoaded', () => {
       el.style.background = 'rgba(220,38,38,0.35)';
     }
   }
+}
 
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    initApp();
+    setInterval(() => { if (appData.lastSave) updateSaveIndicator(); }, 60000);
+  });
+} else {
+  initApp();
   setInterval(() => { if (appData.lastSave) updateSaveIndicator(); }, 60000);
-});
+}
 
 function initBilletsPieces() {
   const bodyB = document.getElementById('bodyBillets');
+  bodyB.innerHTML = '';
   BILLETS.forEach(v => {
     const tr = document.createElement('tr');
     tr.innerHTML = `<td>${v} €</td>
@@ -553,6 +609,7 @@ function initBilletsPieces() {
     bodyB.appendChild(tr);
   });
   const bodyP = document.getElementById('bodyPieces');
+  bodyP.innerHTML = '';
   PIECES.forEach(v => {
     const label = v >= 1 ? `${v} €` : `${Math.round(v * 100)} c`;
     const tr = document.createElement('tr');
@@ -561,6 +618,20 @@ function initBilletsPieces() {
       <td class="amount sousTotalPiece">0,00 €</td>`;
     bodyP.appendChild(tr);
   });
+}
+
+/* ===== Changement libre du mois ===== */
+function changerMois() {
+  const newMonth = document.getElementById('periode').value;
+  if (!newMonth) {
+    document.getElementById('periode').value = appData.currentMonth;
+    return;
+  }
+  if (newMonth !== appData.currentMonth) {
+    appData.currentMonth = newMonth;
+    updateBanner();
+    saveData();
+  }
 }
 
 function allerEtape(n) {
@@ -633,10 +704,7 @@ function enregistrerJournee() {
     return;
   }
 
-  if (!date.startsWith(appData.currentMonth)) {
-    if (!confirm(`⚠️ La date ${formatDateCourte(date)} ne correspond pas au mois en cours (${appData.currentMonth}).\n\nEnregistrer quand même ?`)) return;
-  }
-
+  // Plus d'alerte de décalage de mois : l'utilisateur saisit librement.
   const journee = { date, especeNomad, cbNomad, especeCSA, cbCSA };
   const idx = appData.currentData.journees.findIndex(j => j.date === date);
   if (idx >= 0) appData.currentData.journees[idx] = journee;
@@ -734,14 +802,29 @@ function updateBanner() {
   document.getElementById('bannerCBCSA').textContent = formatEUR(t.cbCSA);
 }
 
+/* ===== Détail des tickets par journée ===== */
+function getDayTickets(journee) {
+  const tickets = [];
+  if ((journee.especeNomad || 0) > 0) tickets.push({ type: 'Espèces Nomad', short: 'Esp. Nomad', amount: journee.especeNomad, isCash: true });
+  if ((journee.cbNomad || 0) > 0)     tickets.push({ type: 'CB Nomad',      short: 'CB Nomad',  amount: journee.cbNomad,     isCash: false });
+  if ((journee.especeCSA || 0) > 0)   tickets.push({ type: 'Espèces CSA',  short: 'Esp. CSA',  amount: journee.especeCSA,   isCash: true });
+  if ((journee.cbCSA || 0) > 0)       tickets.push({ type: 'CB CSA',       short: 'CB CSA',    amount: journee.cbCSA,       isCash: false });
+  return tickets;
+}
+
 function getEspeceDays() {
   return (appData.currentData.journees || [])
-    .map(j => ({
-      date: j.date,
-      especeNomad: j.especeNomad || 0,
-      especeCSA: j.especeCSA || 0,
-      especeTotal: (j.especeNomad || 0) + (j.especeCSA || 0)
-    }))
+    .map(j => {
+      const tickets = getDayTickets(j);
+      return {
+        date: j.date,
+        especeNomad: j.especeNomad || 0,
+        especeCSA: j.especeCSA || 0,
+        especeTotal: (j.especeNomad || 0) + (j.especeCSA || 0),
+        tickets,
+        ticketCount: tickets.length
+      };
+    })
     .filter(d => d.especeTotal > 0)
     .sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -819,21 +902,42 @@ function genererPropositions() {
   return props;
 }
 
+function renderDayCompact(day) {
+  return day.tickets.map(tk => {
+    const cls = tk.isCash ? 'cash' : 'cb';
+    const ic = tk.isCash ? '💵' : '💳';
+    return `<span class="${cls}">${ic} ${escHtml(tk.short)} ${formatEUR(tk.amount)}</span>`;
+  }).join('<span class="sep">·</span>');
+}
+
 function renderPropositions(props) {
   if (selectedOptionIndex >= props.length) selectedOptionIndex = 0;
   if (selectedOptionIndex < 0) selectedOptionIndex = 0;
 
   document.getElementById('propositionsContainer').innerHTML = props.map((p, i) => {
     const selected = i === selectedOptionIndex;
-    const keptLabel = p.nbKept === 0
-      ? 'Aucun ticket conservé'
-      : `Conserver ${p.nbKept} journée${p.nbKept > 1 ? 's' : ''} (${formatEUR(p.totalConserve)})`;
+
+    let keptHtml;
+    if (p.nbKept === 0) {
+      keptHtml = '<div class="prop-kept-empty">Aucune journée conservée</div>';
+    } else {
+      keptHtml = p.kept.map(d => `
+        <div class="prop-day">
+          <div class="prop-day-head">
+            <span>📅 ${formatDateJJMM(d.date)}</span>
+            <span class="prop-day-count">${d.ticketCount} ticket${d.ticketCount > 1 ? 's' : ''}</span>
+          </div>
+          <div class="prop-day-lines">${renderDayCompact(d)}</div>
+        </div>
+      `).join('');
+    }
+
     return `
       <div class="prop-card ${selected ? 'selected' : ''}" onclick="selectionnerOption(${i})">
         <div class="prop-title">Option ${i + 1}</div>
         <div class="prop-fond">${formatEUR(p.fond)}</div>
         <div class="prop-sublabel">Fond commun</div>
-        <div class="prop-kept">${keptLabel}</div>
+        <div class="prop-kept">${keptHtml}</div>
         <div class="prop-rendre">À rendre<strong>${formatEUR(p.aRendre)}</strong></div>
       </div>`;
   }).join('');
@@ -884,12 +988,30 @@ function calculerControle() {
 
   let html = '<div class="detail-conserves">';
   if (prop.nbKept === 0) {
-    html += `<div class="title">📌 Aucun ticket à conserver</div>`;
+    html += `<div class="title">📌 Aucune journée à conserver</div>`;
     html += `<div style="padding:12px 0; color:#92400e;">Le fond commun reste à <strong>${formatEUR(fondDepart)}</strong>.</div>`;
   } else {
-    html += `<div class="title">📋 Journées espèces conservées (${prop.nbKept})</div>`;
+    html += `<div class="title">📋 Récap des journées conservées (${prop.nbKept})</div>`;
+    html += `<div class="rule-note">⚠️ Une journée se garde en entier — tous ses tickets sont conservés ensemble.</div>`;
     prop.kept.forEach(d => {
-      html += `<div class="ticket-item"><span><span class="ticket-num">${formatDateCourte(d.date)}</span>Nomad ${formatEUR(d.especeNomad)} · CSA ${formatEUR(d.especeCSA)}</span><strong>${formatEUR(d.especeTotal)}</strong></div>`;
+      html += `<div class="day-recap">
+        <div class="day-recap-head">
+          <span class="day-date">📅 Journée du ${formatDateCourte(d.date)}</span>
+          <span class="day-count">${d.ticketCount} ticket${d.ticketCount > 1 ? 's' : ''}</span>
+        </div>
+        <div class="day-recap-body">`;
+      d.tickets.forEach(tk => {
+        html += `<div class="day-recap-line ${tk.isCash ? 'cash' : 'cb'}">
+          <span class="t-label">${tk.isCash ? '💵' : '💳'} ${escHtml(tk.type)}</span>
+          <span class="t-amount">${formatEUR(tk.amount)}</span>
+        </div>`;
+      });
+      html += `</div>
+        <div class="day-recap-total">
+          <span>Total espèces de la journée (compté dans le fond)</span>
+          <span>${formatEUR(d.especeTotal)}</span>
+        </div>
+      </div>`;
     });
     html += `<div class="total-conserve"><span>Total conservé (Nomad ${formatEUR(prop.totalNomad)} + CSA ${formatEUR(prop.totalCSA)})</span><span>${formatEUR(prop.totalConserve)}</span></div>`;
   }
@@ -970,7 +1092,7 @@ function genererRapport() {
   detail.billets.forEach(b => html += `<tr><td>Billet</td><td>${b.valeur} €</td><td>${b.nb}</td><td class="amount">${formatEUR(b.total)}</td></tr>`);
   detail.pieces.forEach(p => {
     const label = p.valeur >= 1 ? `${p.valeur} €` : `${Math.round(p.valeur * 100)} c`;
-    html += `<tr><td>Pièce</td><td>${label}</td><td>${p.nb}</td><td class="amount">${formatEUR(p.total)}</td></tr>`);
+    html += `<tr><td>Pièce</td><td>${label}</td><td>${p.nb}</td><td class="amount">${formatEUR(p.total)}</td></tr>`;
   });
   if (detail.billets.length === 0 && detail.pieces.length === 0) {
     html += `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Aucun comptage saisi</td></tr>`;
@@ -991,12 +1113,22 @@ function genererRapport() {
   html += `<h3 style="margin:28px 0 10px; color:var(--primary-dark);">4. Trésorerie à remettre</h3>`;
   html += `<div class="rapport-line"><span>Fond de caisse commun de départ</span><strong>${formatEUR(fond)}</strong></div>`;
   if (treso.nbKept > 0) {
+    html += `<div style="margin-top:8px; font-weight:700; color:#92400e; font-size:0.9rem;">📋 Récap des journées conservées (${treso.nbKept})</div>`;
     treso.kept.forEach(d => {
-      html += `<div class="rapport-line"><span>${formatDateCourte(d.date)} (Nomad ${formatEUR(d.especeNomad)} · CSA ${formatEUR(d.especeCSA)})</span><strong>${formatEUR(d.especeTotal)}</strong></div>`;
+      html += `<div style="margin-top:6px; padding:8px 12px; background:#fffbeb; border-left:3px solid #f59e0b; border-radius:6px;">`;
+      html += `<div style="font-weight:700; color:#92400e; font-size:0.88rem; margin-bottom:3px;">📅 ${formatDateCourte(d.date)} — ${d.ticketCount} ticket${d.ticketCount > 1 ? 's' : ''}</div>`;
+      d.tickets.forEach(tk => {
+        html += `<div style="display:flex; justify-content:space-between; font-size:0.82rem; padding:1px 0; color:${tk.isCash ? '#15803d' : 'var(--muted)'};"><span>${tk.isCash ? '💵' : '💳'} ${escHtml(tk.type)}</span><span style="font-weight:600;">${formatEUR(tk.amount)}</span></div>`;
+      });
+      html += `</div>`;
     });
     html += `<div class="rapport-line"><span>+ Total conservé</span><strong>${formatEUR(treso.totalConserve)}</strong></div>`;
   }
-  html += `<div class="rapport-line" style="background:#eff6ff; padding:10px; border-radius:6px;"><span><strong>Nouveau fond de caisse commun</strong></span><strong>${formatEUR(treso.fond)}</strong></div>`;
+  html += `<div class="rapport-line" style="background:#eff6ff; padding:10px; border-radius:6px;"><span><strong>Total restant physiquement en caisse</strong></span><strong>${formatEUR(treso.fond)}</strong></div>`;
+  html += `<div class="rapport-line" style="font-size:0.85rem; color:var(--muted);"><span>↳ Fond de caisse du mois suivant (base)</span><strong>${formatEUR(FOND_DEFAUT)}</strong></div>`;
+  if (treso.nbKept > 0) {
+    html += `<div class="rapport-line" style="font-size:0.85rem; color:var(--muted);"><span>↳ Tickets conservés à re-saisir</span><strong>${formatEUR(treso.totalConserve)}</strong></div>`;
+  }
   html += `<div style="margin-top:14px; padding:18px; background:#dcfce7; border:2px solid var(--success); border-radius:10px; display:flex; justify-content:space-between; align-items:center;"><span style="font-size:1.1rem; font-weight:600; color:#15803d;">💰 MONTANT À RENDRE</span><strong style="font-size:1.5rem; color:#15803d;">${formatEUR(treso.aRendre)}</strong></div>`;
 
   document.getElementById('rapportContent').innerHTML = html;
@@ -1008,7 +1140,10 @@ function cloturerMois() {
   const nbJours = appData.currentData.journees.length;
   if (nbJours === 0) { alert('⚠️ Aucune journée à clôturer pour ce mois.'); return; }
 
-  const msg = `🔒 Clôturer le mois de ${periode} ?\n\n📊 ${nbJours} journée(s)\n💵 Nouveau fond commun : ${formatEUR(treso.fond)}\n💸 Montant à rendre : ${formatEUR(treso.aRendre)}`;
+  let msg = `🔒 Clôturer le mois de ${periode} ?\n\n📊 ${nbJours} journée(s)\n💵 Fond de caisse du mois suivant : ${formatEUR(FOND_DEFAUT)}\n💸 Montant à rendre : ${formatEUR(treso.aRendre)}`;
+  if (treso.nbKept > 0) {
+    msg += `\n\n⚠️ ${treso.nbKept} journée(s) conservée(s) (${formatEUR(treso.totalConserve)} d'espèces) — leurs tickets devront être re-saisis le mois suivant pour reconstituer le fond physique.`;
+  }
   if (!confirm(msg)) return;
 
   appData.historique[periode] = {
@@ -1021,15 +1156,21 @@ function cloturerMois() {
   };
 
   const [y, m] = periode.split('-').map(Number);
-  const nextMonth = new Date(y, m, 1).toISOString().slice(0, 7);
+  const nextDate = new Date(y, m, 1);
+  const nextMonth = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, '0')}`;
 
   appData.currentMonth = nextMonth;
-  appData.currentData = { fondDepart: treso.fond, journees: [], comptage: { billets: {}, pieces: {} } };
+  appData.currentData = { fondDepart: FOND_DEFAUT, journees: [], comptage: { billets: {}, pieces: {} } };
   appData.responsable = '';
 
   saveData();
   rafraichirUI();
-  alert(`✅ Mois de ${periode} clôturé. Nouveau mois : ${nextMonth} (fond commun : ${formatEUR(treso.fond)}).`);
+
+  let confirmMsg = `✅ Mois de ${periode} clôturé. Nouveau mois : ${nextMonth} (fond de caisse : ${formatEUR(FOND_DEFAUT)}).`;
+  if (treso.nbKept > 0) {
+    confirmMsg += `\n\n⚠️ N'oubliez pas de re-saisir les ${treso.nbKept} journée(s) conservée(s) du mois précédent (${formatEUR(treso.totalConserve)} d'espèces).`;
+  }
+  alert(confirmMsg);
 }
 
 function rafraichirUI() {
