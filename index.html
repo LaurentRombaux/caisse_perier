@@ -13,16 +13,16 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.5; }
-  .container { max-width: 1100px; margin: 0 auto; }
+  .container { max-width: 1220px; margin: 0 auto; }
   header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 22px 30px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(37,99,235,0.3); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
   header h1 { font-size: 1.7rem; }
   header p { opacity: 0.9; font-size: 0.85rem; margin-top: 2px; }
   #saveIndicator { font-size: 0.85rem; padding: 6px 12px; background: rgba(255,255,255,0.15); border-radius: 20px; }
 
-  .banner { background: var(--card); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .banner { background: var(--card); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
   .banner-item { text-align: center; }
   .banner-item .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
-  .banner-item .val { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .banner-item .val { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
   .banner-item .val.month { color: var(--primary); text-transform: capitalize; }
 
   .steps { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -45,10 +45,9 @@
 
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
-  th { background: #f8fafc; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-  td input { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 6px; }
+  th { background: #f8fafc; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  td input { width: 100%; padding: 7px; border: 1px solid var(--border); border-radius: 6px; }
   td input:focus { outline: none; border-color: var(--primary); }
-  td input[type="date"] { min-width: 130px; }
   .amount { text-align: right; font-variant-numeric: tabular-nums; }
   .total-row td { font-weight: 700; background: #f8fafc; border-top: 2px solid var(--border); }
 
@@ -65,10 +64,10 @@
   .btn-delete:hover { background: #fecaca; }
   .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 
-  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
-  .summary-item { background: #f8fafc; padding: 16px; border-radius: 10px; border-left: 4px solid var(--primary); }
-  .summary-item .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-  .summary-item .value { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
+  .summary-item { background: #f8fafc; padding: 15px; border-radius: 10px; border-left: 4px solid var(--primary); }
+  .summary-item .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+  .summary-item .value { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .value.positive { color: var(--success); }
   .value.negative { color: var(--danger); }
   .value.neutral { color: var(--text); }
@@ -83,22 +82,19 @@
   .rapport-line { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.95rem; }
   .rapport-line strong { font-variant-numeric: tabular-nums; }
 
-  /* ═══ Formulaire de saisie reformulé ═══ */
-  .saisie-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
+  .saisie-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .saisie-form .date-row { grid-column: 1 / -1; }
   .saisie-form .save-row { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .saisie-form .save-info { font-size: 0.85rem; color: var(--muted); }
   .saisie-form .save-info.exists { color: var(--warning); font-weight: 600; }
+  .live-preview { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .live-preview .mini { text-align: center; }
+  .live-preview .mini span { display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .live-preview .mini strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
 
-  @media (max-width: 600px) {
-    .saisie-form { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 650px) { .saisie-form { grid-template-columns: 1fr; } }
 
-  .propositions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-top: 20px; }
+  .propositions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-top: 20px; }
   .prop-card { position: relative; background: white; border: 2px solid var(--border); border-radius: 12px; padding: 18px 16px; cursor: pointer; transition: all 0.2s ease; text-align: center; }
   .prop-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37,99,235,0.15); }
   .prop-card.selected { border-color: var(--success); background: linear-gradient(135deg, #f0fdf4, #dcfce7); box-shadow: 0 4px 14px rgba(22,163,74,0.25); }
@@ -116,7 +112,7 @@
 
   .detail-conserves { margin-top: 20px; background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #fcd34d; border-radius: 12px; padding: 20px; }
   .detail-conserves .title { font-weight: 700; font-size: 1rem; margin-bottom: 12px; color: #92400e; }
-  .detail-conserves .ticket-item { display: flex; justify-content: space-between; padding: 10px 14px; background: white; border-radius: 8px; margin-bottom: 8px; font-size: 0.92rem; border-left: 3px solid #f59e0b; }
+  .detail-conserves .ticket-item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; background: white; border-radius: 8px; margin-bottom: 8px; font-size: 0.92rem; border-left: 3px solid #f59e0b; flex-wrap: wrap; }
   .detail-conserves .ticket-item .ticket-num { font-weight: 700; color: #92400e; margin-right: 8px; }
   .detail-conserves .total-conserve { display: flex; justify-content: space-between; padding: 12px 14px; background: #fef3c7; border-radius: 8px; margin-top: 12px; font-weight: 700; border-top: 2px solid #f59e0b; }
   .detail-conserves .nouveau-fond-line { display: flex; justify-content: space-between; padding: 12px 14px; background: white; border-radius: 8px; margin-top: 8px; font-size: 0.9rem; color: #92400e; }
@@ -146,7 +142,7 @@
   <header>
     <div>
       <h1>🏢 Cars Périer</h1>
-      <p>Contrôle de caisse mensuel — saisie quotidienne</p>
+      <p>Contrôle de caisse mensuel — Nomad &amp; CSA (fond commun)</p>
     </div>
     <div id="saveIndicator">💾 Chargement…</div>
   </header>
@@ -157,16 +153,24 @@
       <div class="val month" id="bannerMois">—</div>
     </div>
     <div class="banner-item">
-      <div class="label">Journées saisies</div>
+      <div class="label">Journées</div>
       <div class="val" id="bannerNbJours">0</div>
     </div>
     <div class="banner-item">
-      <div class="label">Total espèces</div>
-      <div class="val positive" id="bannerTotalEsp">0,00 €</div>
+      <div class="label">Espèces Nomad</div>
+      <div class="val positive" id="bannerEspNomad">0,00 €</div>
     </div>
     <div class="banner-item">
-      <div class="label">Total CB</div>
-      <div class="val" id="bannerTotalCB">0,00 €</div>
+      <div class="label">CB Nomad</div>
+      <div class="val" id="bannerCBNomad">0,00 €</div>
+    </div>
+    <div class="banner-item">
+      <div class="label">Espèces CSA</div>
+      <div class="val positive" id="bannerEspCSA">0,00 €</div>
+    </div>
+    <div class="banner-item">
+      <div class="label">CB CSA</div>
+      <div class="val" id="bannerCBCSA">0,00 €</div>
     </div>
     <div class="banner-item" style="display:flex; align-items:center; justify-content:center; gap:8px;">
       <button class="btn btn-secondary" onclick="exporterJSON()" title="Télécharger la sauvegarde" style="padding:8px 12px; font-size:0.85rem;">💾 Exporter</button>
@@ -207,12 +211,25 @@
           <input type="date" id="ticketDate" onchange="onDateChange()">
         </div>
         <div class="field">
-          <label>Ticket Espèces (€)</label>
-          <input type="number" id="ticketEspece" step="0.01" min="0" placeholder="0.00">
+          <label>Espèces Nomad (€)</label>
+          <input type="number" id="ticketEspNomad" step="0.01" min="0" placeholder="0.00" oninput="updateLivePreview()">
         </div>
         <div class="field">
-          <label>Ticket CB (€)</label>
-          <input type="number" id="ticketCB" step="0.01" min="0" placeholder="0.00">
+          <label>CB Nomad (€)</label>
+          <input type="number" id="ticketCBNomad" step="0.01" min="0" placeholder="0.00" oninput="updateLivePreview()">
+        </div>
+        <div class="field">
+          <label>Espèces CSA (€)</label>
+          <input type="number" id="ticketEspCSA" step="0.01" min="0" placeholder="0.00" oninput="updateLivePreview()">
+        </div>
+        <div class="field">
+          <label>CB CSA (€)</label>
+          <input type="number" id="ticketCBCSA" step="0.01" min="0" placeholder="0.00" oninput="updateLivePreview()">
+        </div>
+        <div class="live-preview">
+          <div class="mini"><span>Total Espèces jour</span><strong id="prevEspJour">0,00 €</strong></div>
+          <div class="mini"><span>Total CB jour</span><strong id="prevCBJour">0,00 €</strong></div>
+          <div class="mini"><span>Total jour</span><strong id="prevTotalJour">0,00 €</strong></div>
         </div>
         <div class="save-row">
           <div class="save-info" id="saveInfo"></div>
@@ -230,19 +247,23 @@
         <table id="tableTickets">
           <thead>
             <tr>
-              <th style="width:35%">Date</th>
-              <th style="width:22%" class="amount">Ticket Espèces</th>
-              <th style="width:22%" class="amount">Ticket CB</th>
-              <th style="width:13%" class="amount">Total</th>
-              <th style="width:8%"></th>
+              <th style="min-width:130px">Date</th>
+              <th class="amount">Esp. Nomad</th>
+              <th class="amount">CB Nomad</th>
+              <th class="amount">Esp. CSA</th>
+              <th class="amount">CB CSA</th>
+              <th class="amount">Total jour</th>
+              <th style="width:45px"></th>
             </tr>
           </thead>
           <tbody id="bodyTickets"></tbody>
           <tfoot>
             <tr class="total-row">
-              <td colspan="1">TOTAL</td>
-              <td class="amount" id="totalEspeces">0,00 €</td>
-              <td class="amount" id="totalCB">0,00 €</td>
+              <td>TOTAL</td>
+              <td class="amount" id="totalEspNomad">0,00 €</td>
+              <td class="amount" id="totalCBNomad">0,00 €</td>
+              <td class="amount" id="totalEspCSA">0,00 €</td>
+              <td class="amount" id="totalCBCSA">0,00 €</td>
               <td class="amount" id="totalGeneral"><strong>0,00 €</strong></td>
               <td></td>
             </tr>
@@ -260,7 +281,7 @@
   <!-- ÉTAPE 2 -->
   <div id="step2" class="step-content hidden">
     <div class="card">
-      <h2>Comptage des billets</h2>
+      <h2>Comptage des billets (fond commun)</h2>
       <table>
         <thead><tr><th>Valeur</th><th>Nombre</th><th class="amount">Sous-total</th></tr></thead>
         <tbody id="bodyBillets"></tbody>
@@ -269,7 +290,7 @@
     </div>
 
     <div class="card">
-      <h2>Comptage des pièces</h2>
+      <h2>Comptage des pièces (fond commun)</h2>
       <table>
         <thead><tr><th>Valeur</th><th>Nombre</th><th class="amount">Sous-total</th></tr></thead>
         <tbody id="bodyPieces"></tbody>
@@ -295,19 +316,19 @@
   <!-- ÉTAPE 3 -->
   <div id="step3" class="step-content hidden">
     <div class="card">
-      <h2>Fond de caisse de départ</h2>
+      <h2>Fond de caisse commun de départ</h2>
       <div class="grid">
         <div class="field">
-          <label>Fond de caisse de départ (€)</label>
+          <label>Fond de caisse commun (€)</label>
           <input type="number" id="fondCaisse" step="0.01" min="0" value="10" oninput="calculerControle()">
-          <div class="hint">Habituellement 10 € — ou le montant issu de la clôture précédente.</div>
+          <div class="hint">Commun aux caisses Nomad et CSA (habituellement 10 € ou issu de la clôture précédente).</div>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <h2>💡 Choisissez votre fond de caisse pour le mois suivant</h2>
-      <p class="hint" style="margin-bottom: 8px;">Chaque proposition = <strong>fond de départ + les derniers tickets espèces conservés</strong>.</p>
+      <h2>💡 Choisissez votre fond de caisse commun pour le mois suivant</h2>
+      <p class="hint" style="margin-bottom: 8px;">Chaque proposition = <strong>fond commun de départ + les derniers tickets espèces (Nomad + CSA) conservés</strong>.</p>
       <div class="propositions-grid" id="propositionsContainer"></div>
     </div>
 
@@ -317,10 +338,14 @@
     </div>
 
     <div class="card">
-      <h2>Contrôle de la caisse</h2>
+      <h2>Contrôle de la caisse (temps réel)</h2>
       <div class="summary">
+        <div class="summary-item"><div class="label">Espèces Nomad</div><div class="value neutral" id="ctrlEspNomad">0,00 €</div></div>
+        <div class="summary-item"><div class="label">CB Nomad</div><div class="value neutral" id="ctrlCBNomad">0,00 €</div></div>
+        <div class="summary-item"><div class="label">Espèces CSA</div><div class="value neutral" id="ctrlEspCSA">0,00 €</div></div>
+        <div class="summary-item"><div class="label">CB CSA</div><div class="value neutral" id="ctrlCBCSA">0,00 €</div></div>
         <div class="summary-item" style="border-left-color: var(--primary);"><div class="label">Total espèces encaissées</div><div class="value neutral" id="ctrlEspecesTickets">0,00 €</div></div>
-        <div class="summary-item" style="border-left-color: var(--warning);"><div class="label">+ Fond de caisse départ</div><div class="value neutral" id="ctrlFond">0,00 €</div></div>
+        <div class="summary-item" style="border-left-color: var(--warning);"><div class="label">+ Fond commun départ</div><div class="value neutral" id="ctrlFond">0,00 €</div></div>
         <div class="summary-item" style="border-left-color: var(--primary-dark);"><div class="label">= Espèces attendues</div><div class="value neutral" id="ctrlAttendu">0,00 €</div></div>
         <div class="summary-item" style="border-left-color: var(--success);"><div class="label">Total compté</div><div class="value positive" id="ctrlCompte">0,00 €</div></div>
         <div class="summary-item" style="border-left-color: var(--warning);"><div class="label">Écart</div><div class="value" id="ctrlEcart">0,00 €</div></div>
@@ -343,7 +368,7 @@
     <div class="card no-print">
       <div class="cloture-box">
         <h3>🔒 Clôturer le mois et démarrer le suivant</h3>
-        <p>Le mois sera archivé, la liste des journées sera vidée,<br>et le nouveau fond de caisse sera reporté automatiquement.</p>
+        <p>Le mois sera archivé, la liste des journées sera vidée,<br>et le nouveau fond de caisse commun sera reporté automatiquement.</p>
         <button class="btn btn-success" style="font-size:1.05rem; padding:14px 28px;" onclick="cloturerMois()">🔒 Clôturer et démarrer le mois suivant</button>
       </div>
 
@@ -358,10 +383,8 @@
 </div>
 
 <script>
-// ═══════════════════════════════════════════
-// CONFIGURATION
-// ═══════════════════════════════════════════
-const STORAGE_KEY = 'carsPerier_caisse_v3';
+const STORAGE_KEY = 'carsPerier_caisse_v4';
+const OLD_KEY_V3 = 'carsPerier_caisse_v3';
 const OLD_KEY_V2 = 'carsPerier_caisse_v2';
 const NOM_ENTREPRISE = 'Cars Périer';
 const FOND_DEFAUT = 10;
@@ -370,15 +393,12 @@ const MAX_TICKETS_CONSERVES = 4;
 const BILLETS = [100, 50, 20, 10, 5];
 const PIECES = [2, 1, 0.50, 0.20, 0.10, 0.05, 0.02, 0.01];
 
-// ═══════════════════════════════════════════
-// ÉTAT GLOBAL
-// ═══════════════════════════════════════════
 let appData = {
   currentMonth: new Date().toISOString().slice(0,7),
   responsable: '',
   currentData: {
     fondDepart: FOND_DEFAUT,
-    journees: [],       // [{ date: 'YYYY-MM-DD', espece: n, cb: n }]
+    journees: [], // { date, especeNomad, cbNomad, especeCSA, cbCSA }
     comptage: { billets: {}, pieces: {} }
   },
   historique: {},
@@ -389,15 +409,70 @@ let currentStep = 1;
 let selectedOptionIndex = 0;
 let saveTimer = null;
 
-// ═══════════════════════════════════════════
-// PERSISTANCE
-// ═══════════════════════════════════════════
+function normaliserJournee(j) {
+  return {
+    date: j.date,
+    especeNomad: Number(j.especeNomad ?? j.espece ?? 0) || 0,
+    cbNomad: Number(j.cbNomad ?? j.cb ?? 0) || 0,
+    especeCSA: Number(j.especeCSA ?? 0) || 0,
+    cbCSA: Number(j.cbCSA ?? 0) || 0
+  };
+}
+
+function normaliserAppData(data) {
+  const out = Object.assign({
+    currentMonth: new Date().toISOString().slice(0,7),
+    responsable: '',
+    currentData: { fondDepart: FOND_DEFAUT, journees: [], comptage: { billets: {}, pieces: {} } },
+    historique: {},
+    lastSave: null
+  }, data || {});
+
+  out.currentData = Object.assign({ fondDepart: FOND_DEFAUT, journees: [], comptage: { billets: {}, pieces: {} } }, out.currentData || {});
+  out.currentData.comptage = Object.assign({ billets: {}, pieces: {} }, out.currentData.comptage || {});
+
+  if (Array.isArray(out.currentData.tickets) && !Array.isArray(out.currentData.journees)) {
+    const byDate = {};
+    out.currentData.tickets.forEach(t => {
+      if (!t.date) return;
+      if (!byDate[t.date]) byDate[t.date] = { date: t.date, especeNomad: 0, cbNomad: 0, especeCSA: 0, cbCSA: 0 };
+      if (t.paiement === 'espece') byDate[t.date].especeNomad += (t.montant || 0);
+      else byDate[t.date].cbNomad += (t.montant || 0);
+    });
+    out.currentData.journees = Object.values(byDate).sort((a,b) => a.date.localeCompare(b.date));
+    delete out.currentData.tickets;
+  } else {
+    out.currentData.journees = (out.currentData.journees || []).map(normaliserJournee).sort((a,b) => a.date.localeCompare(b.date));
+  }
+
+  if (out.historique && typeof out.historique === 'object') {
+    Object.keys(out.historique).forEach(k => {
+      const h = out.historique[k];
+      if (!h) return;
+      if (Array.isArray(h.tickets) && !Array.isArray(h.journees)) {
+        const bd = {};
+        h.tickets.forEach(t => {
+          if (!t.date) return;
+          if (!bd[t.date]) bd[t.date] = { date: t.date, especeNomad: 0, cbNomad: 0, especeCSA: 0, cbCSA: 0 };
+          if (t.paiement === 'espece') bd[t.date].especeNomad += (t.montant || 0);
+          else bd[t.date].cbNomad += (t.montant || 0);
+        });
+        h.journees = Object.values(bd).sort((a,b) => a.date.localeCompare(b.date));
+        delete h.tickets;
+      } else if (Array.isArray(h.journees)) {
+        h.journees = h.journees.map(normaliserJournee);
+      }
+    });
+  }
+  return out;
+}
+
 function saveData() {
   try {
     appData.lastSave = new Date().toISOString();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
     updateSaveIndicator();
-  } catch(e) {
+  } catch (e) {
     console.error('Save error:', e);
     alert('⚠️ Erreur de sauvegarde : ' + e.message);
   }
@@ -405,60 +480,21 @@ function saveData() {
 
 function scheduleSave() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(saveData, 400);
+  saveTimer = setTimeout(saveData, 300);
 }
 
 function loadData() {
-  // Priorité : v3
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw) {
+  for (const key of [STORAGE_KEY, OLD_KEY_V3, OLD_KEY_V2]) {
+    const raw = localStorage.getItem(key);
+    if (!raw) continue;
     try {
-      const loaded = JSON.parse(raw);
-      if (loaded && loaded.currentMonth && loaded.currentData) {
-        appData = Object.assign(appData, loaded);
-        // S'assurer que journees existe
-        if (!appData.currentData.journees) appData.currentData.journees = [];
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.currentMonth && parsed.currentData) {
+        appData = normaliserAppData(parsed);
+        if (key !== STORAGE_KEY) saveData();
         return true;
       }
-    } catch(e) { console.error('Load v3 error:', e); }
-  }
-  // Migration depuis v2
-  const old = localStorage.getItem(OLD_KEY_V2);
-  if (old) {
-    try {
-      const oldData = JSON.parse(old);
-      if (oldData.currentData && oldData.currentData.tickets && !oldData.currentData.journees) {
-        const byDate = {};
-        (oldData.currentData.tickets || []).forEach(t => {
-          if (!t.date) return;
-          if (!byDate[t.date]) byDate[t.date] = { date: t.date, espece: 0, cb: 0 };
-          if (t.paiement === 'espece') byDate[t.date].espece += (t.montant || 0);
-          else byDate[t.date].cb += (t.montant || 0);
-        });
-        oldData.currentData.journees = Object.values(byDate).sort((a,b) => a.date.localeCompare(b.date));
-        delete oldData.currentData.tickets;
-        appData = Object.assign(appData, oldData);
-        // Migration aussi de l'historique si présent
-        if (appData.historique) {
-          Object.values(appData.historique).forEach(h => {
-            if (h.tickets && !h.journees) {
-              const bd = {};
-              h.tickets.forEach(t => {
-                if (!t.date) return;
-                if (!bd[t.date]) bd[t.date] = { date: t.date, espece: 0, cb: 0 };
-                if (t.paiement === 'espece') bd[t.date].espece += (t.montant || 0);
-                else bd[t.date].cb += (t.montant || 0);
-              });
-              h.journees = Object.values(bd).sort((a,b) => a.date.localeCompare(b.date));
-              delete h.tickets;
-            }
-          });
-        }
-        saveData();
-        console.log('Données migrées depuis v2 vers v3');
-        return true;
-      }
-    } catch(e) { console.error('Migration error:', e); }
+    } catch (e) { console.error('Load error on ' + key, e); }
   }
   return false;
 }
@@ -472,18 +508,15 @@ function updateSaveIndicator() {
   }
   const d = new Date(appData.lastSave);
   const diffSec = Math.floor((new Date() - d) / 1000);
-  const timeStr = d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+  const timeStr = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   if (diffSec < 10) el.textContent = '✅ Sauvegardé';
   else if (diffSec < 3600) el.textContent = `✅ Sauvegardé il y a ${Math.floor(diffSec/60)} min`;
   else el.textContent = `💾 Dernière sauvegarde : ${timeStr}`;
   el.style.background = 'rgba(255,255,255,0.15)';
 }
 
-// ═══════════════════════════════════════════
-// UTILITAIRES
-// ═══════════════════════════════════════════
 function formatEUR(n) {
-  return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 }
 function escHtml(str) {
   return String(str == null ? '' : str)
@@ -491,30 +524,33 @@ function escHtml(str) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function todayISO() { return new Date().toISOString().slice(0,10); }
-
 function formatDateLongue(iso) {
   if (!iso) return '';
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+  return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 function formatDateCourte(iso) {
   if (!iso) return '';
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
-// ═══════════════════════════════════════════
-// INITIALISATION
-// ═══════════════════════════════════════════
+function calculerTotaux(journees = appData.currentData.journees || []) {
+  return journees.reduce((acc, j) => {
+    acc.especeNomad += j.especeNomad || 0;
+    acc.cbNomad += j.cbNomad || 0;
+    acc.especeCSA += j.especeCSA || 0;
+    acc.cbCSA += j.cbCSA || 0;
+    return acc;
+  }, { especeNomad: 0, cbNomad: 0, especeCSA: 0, cbCSA: 0 });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initBilletsPieces();
   loadData();
   document.getElementById('periode').value = appData.currentMonth;
   document.getElementById('responsable').value = appData.responsable || '';
-  document.getElementById('fondCaisse').value = appData.currentData.fondDepart || FOND_DEFAUT;
+  document.getElementById('fondCaisse').value = appData.currentData.fondDepart ?? FOND_DEFAUT;
   document.getElementById('ticketDate').value = todayISO();
 
-  // Reconstruire le comptage
   document.querySelectorAll('.nbBillet').forEach(inp => {
     inp.value = appData.currentData.comptage.billets[inp.dataset.valeur] || 0;
   });
@@ -551,9 +587,6 @@ function initBilletsPieces() {
   });
 }
 
-// ═══════════════════════════════════════════
-// NAVIGATION
-// ═══════════════════════════════════════════
 function allerEtape(n) {
   currentStep = n;
   for (let i = 1; i <= 4; i++) {
@@ -576,68 +609,71 @@ function allerEtape(n) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ═══════════════════════════════════════════
-// SAISIE DES JOURNÉES
-// ═══════════════════════════════════════════
+function updateLivePreview() {
+  const en = parseFloat(document.getElementById('ticketEspNomad').value) || 0;
+  const cn = parseFloat(document.getElementById('ticketCBNomad').value) || 0;
+  const ec = parseFloat(document.getElementById('ticketEspCSA').value) || 0;
+  const cc = parseFloat(document.getElementById('ticketCBCSA').value) || 0;
+  document.getElementById('prevEspJour').textContent = formatEUR(en + ec);
+  document.getElementById('prevCBJour').textContent = formatEUR(cn + cc);
+  document.getElementById('prevTotalJour').textContent = formatEUR(en + cn + ec + cc);
+}
+
 function onDateChange() {
   const date = document.getElementById('ticketDate').value;
   const info = document.getElementById('saveInfo');
-  if (!date) { info.textContent = ''; info.className = 'save-info'; return; }
+  if (!date) { info.textContent = ''; info.className = 'save-info'; updateLivePreview(); return; }
 
   const existing = appData.currentData.journees.find(j => j.date === date);
   if (existing) {
-    document.getElementById('ticketEspece').value = existing.espece || '';
-    document.getElementById('ticketCB').value = existing.cb || '';
+    document.getElementById('ticketEspNomad').value = existing.especeNomad || '';
+    document.getElementById('ticketCBNomad').value = existing.cbNomad || '';
+    document.getElementById('ticketEspCSA').value = existing.especeCSA || '';
+    document.getElementById('ticketCBCSA').value = existing.cbCSA || '';
     info.textContent = '⚠️ Cette date existe déjà — modification en cours';
     info.className = 'save-info exists';
   } else {
-    document.getElementById('ticketEspece').value = '';
-    document.getElementById('ticketCB').value = '';
+    document.getElementById('ticketEspNomad').value = '';
+    document.getElementById('ticketCBNomad').value = '';
+    document.getElementById('ticketEspCSA').value = '';
+    document.getElementById('ticketCBCSA').value = '';
     info.textContent = '✨ Nouvelle journée à enregistrer';
     info.className = 'save-info';
   }
+  updateLivePreview();
 }
 
 function enregistrerJournee() {
   const date = document.getElementById('ticketDate').value;
   if (!date) { alert('⚠️ Sélectionnez une date.'); return; }
 
-  const espece = parseFloat(document.getElementById('ticketEspece').value) || 0;
-  const cb = parseFloat(document.getElementById('ticketCB').value) || 0;
+  const especeNomad = parseFloat(document.getElementById('ticketEspNomad').value) || 0;
+  const cbNomad = parseFloat(document.getElementById('ticketCBNomad').value) || 0;
+  const especeCSA = parseFloat(document.getElementById('ticketEspCSA').value) || 0;
+  const cbCSA = parseFloat(document.getElementById('ticketCBCSA').value) || 0;
 
-  if (espece === 0 && cb === 0) {
-    alert('⚠️ Saisissez au moins un montant (espèces ou CB).');
+  if (especeNomad === 0 && cbNomad === 0 && especeCSA === 0 && cbCSA === 0) {
+    alert('⚠️ Saisissez au moins un montant (Nomad ou CSA).');
     return;
   }
 
-  // Vérifier que la date est bien dans le mois en cours
   if (!date.startsWith(appData.currentMonth)) {
     if (!confirm(`⚠️ La date ${formatDateCourte(date)} ne correspond pas au mois en cours (${appData.currentMonth}).\n\nEnregistrer quand même ?`)) return;
   }
 
+  const journee = { date, especeNomad, cbNomad, especeCSA, cbCSA };
   const idx = appData.currentData.journees.findIndex(j => j.date === date);
-  const isUpdate = idx >= 0;
-
-  if (isUpdate) {
-    appData.currentData.journees[idx] = { date, espece, cb };
-  } else {
-    appData.currentData.journees.push({ date, espece, cb });
+  if (idx >= 0) appData.currentData.journees[idx] = journee;
+  else {
+    appData.currentData.journees.push(journee);
     appData.currentData.journees.sort((a,b) => a.date.localeCompare(b.date));
   }
 
-  // Reset
-  document.getElementById('ticketEspece').value = '';
-  document.getElementById('ticketCB').value = '';
   document.getElementById('ticketDate').value = todayISO();
   onDateChange();
-
   renderJournees();
   calculerTickets();
   saveData();
-
-  // Petit feedback
-  const label = isUpdate ? 'mise à jour' : 'enregistrée';
-  console.log(`Journée du ${formatDateCourte(date)} ${label} : ${formatEUR(espece)} espèces / ${formatEUR(cb)} CB`);
 }
 
 function renderJournees() {
@@ -645,37 +681,36 @@ function renderJournees() {
   const journees = appData.currentData.journees || [];
 
   if (journees.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">Aucune journée saisie pour ce mois</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Aucune journée saisie pour ce mois</td></tr>';
     return;
   }
 
-  let html = '';
-  journees.forEach(j => {
-    html += `
+  tbody.innerHTML = journees.map(j => {
+    const totalJour = (j.especeNomad || 0) + (j.cbNomad || 0) + (j.especeCSA || 0) + (j.cbCSA || 0);
+    return `
       <tr data-date="${j.date}">
         <td><strong>${formatDateLongue(j.date)}</strong></td>
-        <td class="amount"><input type="number" step="0.01" min="0" value="${j.espece || ''}" oninput="modifierMontant('${j.date}','espece',this.value)" style="text-align:right"></td>
-        <td class="amount"><input type="number" step="0.01" min="0" value="${j.cb || ''}" oninput="modifierMontant('${j.date}','cb',this.value)" style="text-align:right"></td>
-        <td class="amount rowTotal">${formatEUR((j.espece || 0) + (j.cb || 0))}</td>
+        <td class="amount"><input type="number" step="0.01" min="0" value="${j.especeNomad || ''}" oninput="modifierMontant('${j.date}','especeNomad',this.value)" style="text-align:right"></td>
+        <td class="amount"><input type="number" step="0.01" min="0" value="${j.cbNomad || ''}" oninput="modifierMontant('${j.date}','cbNomad',this.value)" style="text-align:right"></td>
+        <td class="amount"><input type="number" step="0.01" min="0" value="${j.especeCSA || ''}" oninput="modifierMontant('${j.date}','especeCSA',this.value)" style="text-align:right"></td>
+        <td class="amount"><input type="number" step="0.01" min="0" value="${j.cbCSA || ''}" oninput="modifierMontant('${j.date}','cbCSA',this.value)" style="text-align:right"></td>
+        <td class="amount rowTotal"><strong>${formatEUR(totalJour)}</strong></td>
         <td style="text-align:center"><button class="btn-delete" onclick="supprimerJournee('${j.date}')">✕</button></td>
       </tr>
     `;
-  });
-  tbody.innerHTML = html;
+  }).join('');
 }
 
-function modifierMontant(date, type, value) {
+function modifierMontant(date, champ, value) {
   const j = appData.currentData.journees.find(x => x.date === date);
   if (!j) return;
-  const montant = parseFloat(value) || 0;
-  if (type === 'espece') j.espece = montant;
-  else j.cb = montant;
+  j[champ] = parseFloat(value) || 0;
 
-  // Mettre à jour le total de la ligne
   const tr = document.querySelector(`tr[data-date="${date}"]`);
   if (tr) {
     const cell = tr.querySelector('.rowTotal');
-    if (cell) cell.textContent = formatEUR((j.espece || 0) + (j.cb || 0));
+    const totalJour = (j.especeNomad || 0) + (j.cbNomad || 0) + (j.especeCSA || 0) + (j.cbCSA || 0);
+    if (cell) cell.innerHTML = '<strong>' + formatEUR(totalJour) + '</strong>';
   }
   calculerTickets();
 }
@@ -689,10 +724,7 @@ function supprimerJournee(date) {
 }
 
 function effacerJournees() {
-  if (!appData.currentData.journees.length) {
-    alert('Aucune journée à effacer.');
-    return;
-  }
+  if (!appData.currentData.journees.length) { alert('Aucune journée à effacer.'); return; }
   if (!confirm(`Effacer les ${appData.currentData.journees.length} journées du mois en cours ?\n\nCette action est irréversible.`)) return;
   appData.currentData.journees = [];
   renderJournees();
@@ -701,17 +733,14 @@ function effacerJournees() {
 }
 
 function calculerTickets() {
-  let totalEsp = 0, totalCB = 0;
-  (appData.currentData.journees || []).forEach(j => {
-    totalEsp += j.espece || 0;
-    totalCB += j.cb || 0;
-  });
-
-  document.getElementById('totalEspeces').textContent = formatEUR(totalEsp);
-  document.getElementById('totalCB').textContent = formatEUR(totalCB);
-  document.getElementById('totalGeneral').innerHTML = '<strong>' + formatEUR(totalEsp + totalCB) + '</strong>';
-
+  const t = calculerTotaux();
+  document.getElementById('totalEspNomad').textContent = formatEUR(t.especeNomad);
+  document.getElementById('totalCBNomad').textContent = formatEUR(t.cbNomad);
+  document.getElementById('totalEspCSA').textContent = formatEUR(t.especeCSA);
+  document.getElementById('totalCBCSA').textContent = formatEUR(t.cbCSA);
+  document.getElementById('totalGeneral').innerHTML = '<strong>' + formatEUR(t.especeNomad + t.cbNomad + t.especeCSA + t.cbCSA) + '</strong>';
   updateBanner();
+  if (currentStep === 3) calculerControle();
   scheduleSave();
 }
 
@@ -720,28 +749,27 @@ function updateBanner() {
     ? new Date(appData.currentMonth + '-01').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
     : '—';
   document.getElementById('bannerMois').textContent = label;
-
   const journees = appData.currentData.journees || [];
-  let totalEsp = 0, totalCB = 0;
-  journees.forEach(j => {
-    totalEsp += j.espece || 0;
-    totalCB += j.cb || 0;
-  });
+  const t = calculerTotaux(journees);
   document.getElementById('bannerNbJours').textContent = journees.length;
-  document.getElementById('bannerTotalEsp').textContent = formatEUR(totalEsp);
-  document.getElementById('bannerTotalCB').textContent = formatEUR(totalCB);
+  document.getElementById('bannerEspNomad').textContent = formatEUR(t.especeNomad);
+  document.getElementById('bannerCBNomad').textContent = formatEUR(t.cbNomad);
+  document.getElementById('bannerEspCSA').textContent = formatEUR(t.especeCSA);
+  document.getElementById('bannerCBCSA').textContent = formatEUR(t.cbCSA);
 }
 
-// Retourne les journées avec espèces > 0, triées par date
 function getEspeceDays() {
   return (appData.currentData.journees || [])
-    .filter(j => (j.espece || 0) > 0)
+    .map(j => ({
+      date: j.date,
+      especeNomad: j.especeNomad || 0,
+      especeCSA: j.especeCSA || 0,
+      especeTotal: (j.especeNomad || 0) + (j.especeCSA || 0)
+    }))
+    .filter(d => d.especeTotal > 0)
     .sort((a,b) => a.date.localeCompare(b.date));
 }
 
-// ═══════════════════════════════════════════
-// COMPTAGE
-// ═══════════════════════════════════════════
 function calculerComptage() {
   let totalB = 0, totalP = 0;
   const billets = {}, pieces = {};
@@ -767,7 +795,6 @@ function calculerComptage() {
   });
 
   appData.currentData.comptage = { billets, pieces };
-
   document.getElementById('totalBillets').innerHTML = '<strong>' + formatEUR(totalB) + '</strong>';
   document.getElementById('totalPieces').innerHTML = '<strong>' + formatEUR(totalP) + '</strong>';
   document.getElementById('resBillets').textContent = formatEUR(totalB);
@@ -798,9 +825,6 @@ function getDetailComptage() {
   return { billets, pieces };
 }
 
-// ═══════════════════════════════════════════
-// PROPOSITIONS FOND DE CAISSE
-// ═══════════════════════════════════════════
 function genererPropositions() {
   const fondDepart = parseFloat(document.getElementById('fondCaisse').value) || 0;
   const days = getEspeceDays();
@@ -810,9 +834,11 @@ function genererPropositions() {
   const props = [];
   for (let i = 0; i <= maxConserves; i++) {
     const kept = i === 0 ? [] : days.slice(-i);
-    const totalConserve = kept.reduce((s,d) => s + d.espece, 0);
+    const totalNomad = kept.reduce((s,d) => s + d.especeNomad, 0);
+    const totalCSA = kept.reduce((s,d) => s + d.especeCSA, 0);
+    const totalConserve = totalNomad + totalCSA;
     const fond = fondDepart + totalConserve;
-    props.push({ nbKept: i, kept, totalConserve, fond, aRendre: compte - fond });
+    props.push({ nbKept: i, kept, totalNomad, totalCSA, totalConserve, fond, aRendre: compte - fond });
   }
   return props;
 }
@@ -821,24 +847,20 @@ function renderPropositions(props) {
   if (selectedOptionIndex >= props.length) selectedOptionIndex = 0;
   if (selectedOptionIndex < 0) selectedOptionIndex = 0;
 
-  let html = '';
-  props.forEach((p, i) => {
+  document.getElementById('propositionsContainer').innerHTML = props.map((p, i) => {
     const selected = i === selectedOptionIndex;
-    let keptLabel;
-    if (p.nbKept === 0) keptLabel = 'Aucun ticket conservé';
-    else if (p.nbKept === 1) keptLabel = `Conserver 1 ticket (${formatEUR(p.totalConserve)})`;
-    else keptLabel = `Conserver ${p.nbKept} tickets (${formatEUR(p.totalConserve)})`;
-
-    html += `
+    const keptLabel = p.nbKept === 0
+      ? 'Aucun ticket conservé'
+      : `Conserver ${p.nbKept} journée${p.nbKept > 1 ? 's' : ''} (${formatEUR(p.totalConserve)})`;
+    return `
       <div class="prop-card ${selected ? 'selected' : ''}" onclick="selectionnerOption(${i})">
         <div class="prop-title">Option ${i+1}</div>
         <div class="prop-fond">${formatEUR(p.fond)}</div>
-        <div class="prop-sublabel">Fond de caisse</div>
+        <div class="prop-sublabel">Fond commun</div>
         <div class="prop-kept">${keptLabel}</div>
         <div class="prop-rendre">À rendre<strong>${formatEUR(p.aRendre)}</strong></div>
       </div>`;
-  });
-  document.getElementById('propositionsContainer').innerHTML = html;
+  }).join('');
 }
 
 function selectionnerOption(i) {
@@ -846,20 +868,22 @@ function selectionnerOption(i) {
   calculerControle();
 }
 
-// ═══════════════════════════════════════════
-// CONTRÔLE
-// ═══════════════════════════════════════════
 function calculerControle() {
   const props = genererPropositions();
   renderPropositions(props);
-  const prop = props[selectedOptionIndex];
+  const prop = props[selectedOptionIndex] || props[0];
 
-  const totalEspeces = (appData.currentData.journees || []).reduce((s,j) => s + (j.espece || 0), 0);
+  const t = calculerTotaux();
+  const totalEspeces = t.especeNomad + t.especeCSA;
   const fondDepart = parseFloat(document.getElementById('fondCaisse').value) || 0;
   const attendu = totalEspeces + fondDepart;
   const compte = getTotalCompte();
   const ecart = compte - attendu;
 
+  document.getElementById('ctrlEspNomad').textContent = formatEUR(t.especeNomad);
+  document.getElementById('ctrlCBNomad').textContent = formatEUR(t.cbNomad);
+  document.getElementById('ctrlEspCSA').textContent = formatEUR(t.especeCSA);
+  document.getElementById('ctrlCBCSA').textContent = formatEUR(t.cbCSA);
   document.getElementById('ctrlEspecesTickets').textContent = formatEUR(totalEspeces);
   document.getElementById('ctrlFond').textContent = formatEUR(fondDepart);
   document.getElementById('ctrlAttendu').textContent = formatEUR(attendu);
@@ -882,44 +906,36 @@ function calculerControle() {
     box.textContent = '⚠️ Manquant de ' + formatEUR(Math.abs(ecart));
   }
 
-  // Détail des tickets conservés
-  const detailDiv = document.getElementById('detailTicketsConserves');
   let html = '<div class="detail-conserves">';
   if (prop.nbKept === 0) {
     html += `<div class="title">📌 Aucun ticket à conserver</div>`;
-    html += `<div style="padding:12px 0; color:#92400e;">Le fond de caisse reste à <strong>${formatEUR(fondDepart)}</strong>.</div>`;
+    html += `<div style="padding:12px 0; color:#92400e;">Le fond commun reste à <strong>${formatEUR(fondDepart)}</strong>.</div>`;
   } else {
-    const plural = prop.nbKept > 1 ? 's' : '';
-    html += `<div class="title">📋 Ticket${plural} espèces à conserver (${prop.nbKept})</div>`;
+    html += `<div class="title">📋 Journées espèces conservées (${prop.nbKept})</div>`;
     prop.kept.forEach(d => {
-      html += `<div class="ticket-item"><span><span class="ticket-num">${formatDateCourte(d.date)}</span>Ticket espèces de la journée</span><strong>${formatEUR(d.espece)}</strong></div>`;
+      html += `<div class="ticket-item"><span><span class="ticket-num">${formatDateCourte(d.date)}</span>Nomad ${formatEUR(d.especeNomad)} · CSA ${formatEUR(d.especeCSA)}</span><strong>${formatEUR(d.especeTotal)}</strong></div>`;
     });
-    html += `<div class="total-conserve"><span>Total conservé</span><span>${formatEUR(prop.totalConserve)}</span></div>`;
+    html += `<div class="total-conserve"><span>Total conservé (Nomad ${formatEUR(prop.totalNomad)} + CSA ${formatEUR(prop.totalCSA)})</span><span>${formatEUR(prop.totalConserve)}</span></div>`;
   }
-  html += `<div class="nouveau-fond-line"><span>Fond de départ + tickets conservés</span><strong>${formatEUR(prop.fond)}</strong></div>`;
+  html += `<div class="nouveau-fond-line"><span>Fond commun de départ + tickets conservés</span><strong>${formatEUR(prop.fond)}</strong></div>`;
   html += `<div class="montant-rendre-box"><span class="label">💰 MONTANT À RENDRE</span><span class="amount">${formatEUR(prop.aRendre)}</span></div>`;
   html += '</div>';
-  detailDiv.innerHTML = html;
+  document.getElementById('detailTicketsConserves').innerHTML = html;
 
   appData.currentData.fondDepart = fondDepart;
   scheduleSave();
 }
 
-// ═══════════════════════════════════════════
-// RAPPORT
-// ═══════════════════════════════════════════
-function validerEtRapport() {
-  const ecart = getEcart();
-  if (Math.abs(ecart) >= 0.01) {
-    if (!confirm(`⚠️ Écart de ${formatEUR(ecart)} détecté.\n\nGénérer quand même le rapport ?`)) return;
-  }
-  allerEtape(4);
+function getEcart() {
+  const t = calculerTotaux();
+  const fond = parseFloat(document.getElementById('fondCaisse').value) || 0;
+  return getTotalCompte() - (t.especeNomad + t.especeCSA + fond);
 }
 
-function getEcart() {
-  const totalEspeces = (appData.currentData.journees || []).reduce((s,j) => s + (j.espece || 0), 0);
-  const fond = parseFloat(document.getElementById('fondCaisse').value) || 0;
-  return getTotalCompte() - (totalEspeces + fond);
+function validerEtRapport() {
+  const ecart = getEcart();
+  if (Math.abs(ecart) >= 0.01 && !confirm(`⚠️ Écart de ${formatEUR(ecart)} détecté.\n\nGénérer quand même le rapport ?`)) return;
+  allerEtape(4);
 }
 
 function getTresorerie() {
@@ -931,8 +947,9 @@ function genererRapport() {
   const periode = appData.currentMonth;
   const responsable = document.getElementById('responsable').value || 'Non renseigné';
   const journees = appData.currentData.journees || [];
-  const totalEspeces = journees.reduce((s,j) => s + (j.espece || 0), 0);
-  const totalCB = journees.reduce((s,j) => s + (j.cb || 0), 0);
+  const t = calculerTotaux(journees);
+  const totalEspeces = t.especeNomad + t.especeCSA;
+  const totalCB = t.cbNomad + t.cbCSA;
   const fond = parseFloat(document.getElementById('fondCaisse').value) || 0;
   const attendu = totalEspeces + fond;
   const compte = getTotalCompte();
@@ -947,7 +964,7 @@ function genererRapport() {
   let html = `
     <div class="rapport-header">
       <h1>🏢 ${escHtml(NOM_ENTREPRISE)}</h1>
-      <h2>Rapport de contrôle de caisse mensuel</h2>
+      <h2>Rapport de contrôle de caisse mensuel (Nomad &amp; CSA)</h2>
     </div>
     <div style="margin-bottom:20px; padding:16px; background:#f8fafc; border-radius:10px;">
       <div class="rapport-line"><span>Période</span><strong style="text-transform:capitalize;">${escHtml(periodeLabel)}</strong></div>
@@ -955,131 +972,88 @@ function genererRapport() {
       <div class="rapport-line"><span>Date du rapport</span><strong>${new Date().toLocaleDateString('fr-FR')}</strong></div>
     </div>
 
-    <h3 style="margin:20px 0 10px; color:var(--primary-dark);">1. Ventes par journée</h3>
-    <div class="rapport-line"><span>Nombre de journées</span><strong>${journees.length}</strong></div>
-    <div class="rapport-line"><span>Total espèces</span><strong>${formatEUR(totalEspeces)}</strong></div>
-    <div class="rapport-line"><span>Total CB</span><strong>${formatEUR(totalCB)}</strong></div>
-    <div class="rapport-line" style="background:#eff6ff; padding:10px; border-radius:6px; margin-top:6px;"><span><strong>Total général</strong></span><strong>${formatEUR(totalEspeces + totalCB)}</strong></div>
+    <h3 style="margin:20px 0 10px; color:var(--primary-dark);">1. Ventes par caisse</h3>
+    <div class="rapport-line"><span>Espèces Nomad</span><strong>${formatEUR(t.especeNomad)}</strong></div>
+    <div class="rapport-line"><span>CB Nomad</span><strong>${formatEUR(t.cbNomad)}</strong></div>
+    <div class="rapport-line"><span>Espèces CSA</span><strong>${formatEUR(t.especeCSA)}</strong></div>
+    <div class="rapport-line"><span>CB CSA</span><strong>${formatEUR(t.cbCSA)}</strong></div>
+    <div class="rapport-line" style="background:#eff6ff; padding:10px; border-radius:6px; margin-top:6px;"><span><strong>Total général (Espèces ${formatEUR(totalEspeces)} / CB ${formatEUR(totalCB)})</strong></span><strong>${formatEUR(totalEspeces + totalCB)}</strong></div>
   `;
 
   if (journees.length > 0) {
-    html += `<table style="margin-top:12px; font-size:0.9rem;"><thead><tr><th>Date</th><th class="amount">Espèces</th><th class="amount">CB</th><th class="amount">Total</th></tr></thead><tbody>`;
+    html += `<table style="margin-top:12px; font-size:0.88rem;"><thead><tr><th>Date</th><th class="amount">Esp. Nomad</th><th class="amount">CB Nomad</th><th class="amount">Esp. CSA</th><th class="amount">CB CSA</th><th class="amount">Total</th></tr></thead><tbody>`;
     journees.forEach(j => {
-      html += `<tr><td>${formatDateLongue(j.date)}</td><td class="amount">${formatEUR(j.espece || 0)}</td><td class="amount">${formatEUR(j.cb || 0)}</td><td class="amount">${formatEUR((j.espece || 0) + (j.cb || 0))}</td></tr>`;
+      const tot = (j.especeNomad||0) + (j.cbNomad||0) + (j.especeCSA||0) + (j.cbCSA||0);
+      html += `<tr><td>${formatDateLongue(j.date)}</td><td class="amount">${formatEUR(j.especeNomad)}</td><td class="amount">${formatEUR(j.cbNomad)}</td><td class="amount">${formatEUR(j.especeCSA)}</td><td class="amount">${formatEUR(j.cbCSA)}</td><td class="amount">${formatEUR(tot)}</td></tr>`;
     });
     html += `</tbody></table>`;
   }
 
-  html += `<h3 style="margin:24px 0 10px; color:var(--primary-dark);">2. Comptage de la caisse</h3>`;
+  html += `<h3 style="margin:24px 0 10px; color:var(--primary-dark);">2. Comptage de la caisse (fond commun)</h3>`;
   html += `<table style="font-size:0.9rem;"><thead><tr><th>Type</th><th>Valeur</th><th>Nombre</th><th class="amount">Sous-total</th></tr></thead><tbody>`;
   detail.billets.forEach(b => html += `<tr><td>Billet</td><td>${b.valeur} €</td><td>${b.nb}</td><td class="amount">${formatEUR(b.total)}</td></tr>`);
   detail.pieces.forEach(p => {
     const label = p.valeur >= 1 ? `${p.valeur} €` : `${Math.round(p.valeur*100)} c`;
-    html += `<tr><td>Pièce</td><td>${label}</td><td>${p.nb}</td><td class="amount">${formatEUR(p.total)}</td></tr>`;
+    html += `<tr><td>Pièce</td><td>${label}</td><td>${p.nb}</td><td class="amount">${formatEUR(p.total)}</td></tr>`);
   });
   if (detail.billets.length === 0 && detail.pieces.length === 0) {
     html += `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Aucun comptage saisi</td></tr>`;
   }
-  html += `</tbody><tfoot>
-    <tr class="total-row"><td colspan="3"><strong>Total billets</strong></td><td class="amount"><strong>${formatEUR(detail.billets.reduce((s,b)=>s+b.total,0))}</strong></td></tr>
-    <tr class="total-row"><td colspan="3"><strong>Total pièces</strong></td><td class="amount"><strong>${formatEUR(detail.pieces.reduce((s,p)=>s+p.total,0))}</strong></td></tr>
-    <tr class="total-row"><td colspan="3"><strong>TOTAL COMPTÉ</strong></td><td class="amount"><strong>${formatEUR(compte)}</strong></td></tr>
-  </tfoot></table>`;
+  html += `</tbody><tfoot><tr class="total-row"><td colspan="3"><strong>TOTAL COMPTÉ</strong></td><td class="amount"><strong>${formatEUR(compte)}</strong></td></tr></tfoot></table>`;
 
   html += `<h3 style="margin:24px 0 10px; color:var(--primary-dark);">3. Contrôle</h3>`;
-  html += `<div class="rapport-line"><span>Total espèces encaissées</span><strong>${formatEUR(totalEspeces)}</strong></div>`;
-  html += `<div class="rapport-line"><span>+ Fond de caisse de départ</span><strong>${formatEUR(fond)}</strong></div>`;
+  html += `<div class="rapport-line"><span>Total espèces encaissées (Nomad + CSA)</span><strong>${formatEUR(totalEspeces)}</strong></div>`;
+  html += `<div class="rapport-line"><span>+ Fond de caisse commun de départ</span><strong>${formatEUR(fond)}</strong></div>`;
   html += `<div class="rapport-line"><span>= Espèces attendues</span><strong>${formatEUR(attendu)}</strong></div>`;
   html += `<div class="rapport-line"><span>Total compté</span><strong>${formatEUR(compte)}</strong></div>`;
 
-  let resultClass, resultText;
-  if (Math.abs(ecart) < 0.01) { resultClass = 'result-ok'; resultText = '✅ CAISSE JUSTE — Aucun écart'; }
-  else if (ecart > 0) { resultClass = 'result-ecart'; resultText = `⚠️ EXCÉDENT DE ${formatEUR(ecart)}`; }
-  else { resultClass = 'result-ko'; resultText = `⚠️ MANQUANT DE ${formatEUR(Math.abs(ecart))}`; }
+  let resultClass = 'result-ok', resultText = '✅ CAISSE JUSTE — Aucun écart';
+  if (ecart >= 0.01) { resultClass = 'result-ecart'; resultText = `⚠️ EXCÉDENT DE ${formatEUR(ecart)}`; }
+  else if (ecart <= -0.01) { resultClass = 'result-ko'; resultText = `⚠️ MANQUANT DE ${formatEUR(Math.abs(ecart))}`; }
   html += `<div class="result-box ${resultClass}" style="margin-top:16px;">${resultText}</div>`;
 
   html += `<h3 style="margin:28px 0 10px; color:var(--primary-dark);">4. Trésorerie à remettre</h3>`;
-  html += `<div class="rapport-line"><span>Fond de caisse de départ</span><strong>${formatEUR(fond)}</strong></div>`;
+  html += `<div class="rapport-line"><span>Fond de caisse commun de départ</span><strong>${formatEUR(fond)}</strong></div>`;
   if (treso.nbKept > 0) {
-    const plural = treso.nbKept > 1 ? 's' : '';
-    html += `<div style="margin:12px 0; padding:14px; background:#fffbeb; border-radius:10px; border:1px solid #fde68a;">`;
-    html += `<div style="font-weight:600; margin-bottom:10px; color:#92400e;">📋 Ticket${plural} espèces conservé${plural} (${treso.nbKept})</div>`;
     treso.kept.forEach(d => {
-      html += `<div class="rapport-line"><span>Ticket espèces du ${formatDateCourte(d.date)}</span><strong>${formatEUR(d.espece)}</strong></div>`;
+      html += `<div class="rapport-line"><span>${formatDateCourte(d.date)} (Nomad ${formatEUR(d.especeNomad)} · CSA ${formatEUR(d.especeCSA)})</span><strong>${formatEUR(d.especeTotal)}</strong></div>`;
     });
-    html += `</div>`;
     html += `<div class="rapport-line"><span>+ Total conservé</span><strong>${formatEUR(treso.totalConserve)}</strong></div>`;
-  } else {
-    html += `<div class="rapport-line" style="color:var(--muted);"><span>Aucun ticket conservé</span><strong>—</strong></div>`;
   }
-  html += `<div class="rapport-line" style="background:#eff6ff; padding:10px; border-radius:6px;"><span><strong>Nouveau fond de caisse</strong></span><strong>${formatEUR(treso.fond)}</strong></div>`;
+  html += `<div class="rapport-line" style="background:#eff6ff; padding:10px; border-radius:6px;"><span><strong>Nouveau fond de caisse commun</strong></span><strong>${formatEUR(treso.fond)}</strong></div>`;
   html += `<div style="margin-top:14px; padding:18px; background:#dcfce7; border:2px solid var(--success); border-radius:10px; display:flex; justify-content:space-between; align-items:center;"><span style="font-size:1.1rem; font-weight:600; color:#15803d;">💰 MONTANT À RENDRE</span><strong style="font-size:1.5rem; color:#15803d;">${formatEUR(treso.aRendre)}</strong></div>`;
-
-  html += `<div style="margin-top:40px; display:grid; grid-template-columns:1fr 1fr; gap:40px; font-size:0.9rem;">
-    <div><div style="border-bottom:1px solid #333; height:40px;"></div><div style="margin-top:6px;">Signature caissier</div></div>
-    <div><div style="border-bottom:1px solid #333; height:40px;"></div><div style="margin-top:6px;">Signature responsable</div></div>
-  </div>`;
 
   document.getElementById('rapportContent').innerHTML = html;
 }
 
-// ═══════════════════════════════════════════
-// CLÔTURE + NOUVEAU MOIS
-// ═══════════════════════════════════════════
 function cloturerMois() {
   const treso = getTresorerie();
   const periode = appData.currentMonth;
   const nbJours = appData.currentData.journees.length;
+  if (nbJours === 0) { alert('⚠️ Aucune journée à clôturer pour ce mois.'); return; }
 
-  if (nbJours === 0) {
-    alert('⚠️ Aucune journée à clôturer pour ce mois.');
-    return;
-  }
-
-  const msg = `🔒 Clôturer le mois de ${periode} ?
-
-📊 ${nbJours} journée(s) saisie(s)
-💰 Fond de caisse actuel : ${formatEUR(appData.currentData.fondDepart)}
-📋 Tickets conservés : ${treso.nbKept}
-💵 Nouveau fond de caisse : ${formatEUR(treso.fond)}
-💸 Montant à rendre : ${formatEUR(treso.aRendre)}
-
-Le mois sera archivé et la liste sera vidée.
-Pensez à exporter la sauvegarde avant de continuer.`;
-
+  const msg = `🔒 Clôturer le mois de ${periode} ?\n\n📊 ${nbJours} journée(s)\n💵 Nouveau fond commun : ${formatEUR(treso.fond)}\n💸 Montant à rendre : ${formatEUR(treso.aRendre)}`;
   if (!confirm(msg)) return;
 
-  // Archive
   appData.historique[periode] = {
     journees: JSON.parse(JSON.stringify(appData.currentData.journees)),
     comptage: JSON.parse(JSON.stringify(appData.currentData.comptage)),
     fondDepart: appData.currentData.fondDepart,
-    treso: treso,
+    treso,
     responsable: document.getElementById('responsable').value,
     closedAt: new Date().toISOString()
   };
 
-  // Mois suivant
   const [y, m] = periode.split('-').map(Number);
   const nextMonth = new Date(y, m, 1).toISOString().slice(0,7);
 
   appData.currentMonth = nextMonth;
-  appData.currentData = {
-    fondDepart: treso.fond,
-    journees: [],
-    comptage: { billets: {}, pieces: {} }
-  };
+  appData.currentData = { fondDepart: treso.fond, journees: [], comptage: { billets: {}, pieces: {} } };
   appData.responsable = '';
 
   saveData();
   rafraichirUI();
-
-  alert(`✅ Mois de ${periode} clôturé et archivé.
-
-📅 Nouveau mois : ${nextMonth}
-💰 Fond de caisse reporté : ${formatEUR(treso.fond)}
-
-La liste est prête pour vos prochaines saisies.`);
+  alert(`✅ Mois de ${periode} clôturé. Nouveau mois : ${nextMonth} (fond commun : ${formatEUR(treso.fond)}).`);
 }
 
 function rafraichirUI() {
@@ -1087,9 +1061,7 @@ function rafraichirUI() {
   document.getElementById('responsable').value = '';
   document.getElementById('fondCaisse').value = appData.currentData.fondDepart;
   document.getElementById('ticketDate').value = todayISO();
-
   document.querySelectorAll('.nbBillet, .nbPiece').forEach(inp => inp.value = 0);
-
   renderJournees();
   calculerTickets();
   calculerComptage();
@@ -1098,16 +1070,12 @@ function rafraichirUI() {
   allerEtape(1);
 }
 
-// ═══════════════════════════════════════════
-// EXPORT / IMPORT
-// ═══════════════════════════════════════════
 function exporterJSON() {
-  const dataStr = JSON.stringify(appData, null, 2);
-  const blob = new Blob([dataStr], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `cars-perier-caisse-${appData.currentMonth}-${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `cars-perier-caisse-v4-${appData.currentMonth}-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -1118,27 +1086,20 @@ function importerJSON(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     try {
-      const data = JSON.parse(e.target.result);
-      if (!data.currentMonth || !data.currentData) throw new Error('Format invalide');
-      if (!data.currentData.journees && data.currentData.tickets) {
-        throw new Error('Format v2 détecté. Utilisez une sauvegarde récente (v3).');
-      }
-      if (!confirm(`Importer la sauvegarde ?\n\nMois : ${data.currentMonth}\nJournées : ${(data.currentData.journees||[]).length}\n\nLes données actuelles seront remplacées.`)) return;
-      appData = data;
-      if (!appData.currentData.journees) appData.currentData.journees = [];
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed.currentMonth || !parsed.currentData) throw new Error('Format invalide');
+      if (!confirm(`Importer la sauvegarde (${parsed.currentMonth}) ? Les données actuelles seront remplacées.`)) return;
+      appData = normaliserAppData(parsed);
       saveData();
       rafraichirUI();
-      document.getElementById('periode').value = appData.currentMonth;
       document.getElementById('responsable').value = appData.responsable || '';
-      document.getElementById('fondCaisse').value = appData.currentData.fondDepart;
       document.querySelectorAll('.nbBillet').forEach(inp => inp.value = appData.currentData.comptage.billets[inp.dataset.valeur] || 0);
       document.querySelectorAll('.nbPiece').forEach(inp => inp.value = appData.currentData.comptage.pieces[inp.dataset.valeur] || 0);
       renderJournees();
       calculerTickets();
       calculerComptage();
-      onDateChange();
       alert('✅ Sauvegarde importée.');
-    } catch(err) {
+    } catch (err) {
       alert('⚠️ Fichier invalide : ' + err.message);
     }
   };
