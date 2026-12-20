@@ -172,10 +172,9 @@
       <div class="label">CB CSA</div>
       <div class="val" id="bannerCBCSA">0,00 €</div>
     </div>
-    <div class="banner-item" style="display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;">
-      <button class="btn btn-secondary" onclick="recupererAnciennesClés(true)" title="Récupérer les saisies depuis v3/v2 vers NOMAD" style="padding:8px 10px; font-size:0.8rem;">🔄 Récupérer v3/v2</button>
-      <button class="btn btn-secondary" onclick="exporterJSON()" title="Télécharger la sauvegarde" style="padding:8px 10px; font-size:0.8rem;">💾 Exporter</button>
-      <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()" title="Importer une sauvegarde" style="padding:8px 10px; font-size:0.8rem;">📂 Importer</button>
+    <div class="banner-item" style="display:flex; align-items:center; justify-content:center; gap:8px;">
+      <button class="btn btn-secondary" onclick="exporterJSON()" title="Télécharger la sauvegarde" style="padding:8px 12px; font-size:0.85rem;">💾 Exporter</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()" title="Importer une sauvegarde" style="padding:8px 12px; font-size:0.85rem;">📂 Importer</button>
       <input type="file" id="importFile" accept=".json" onchange="importerJSON(event)" style="display:none;">
     </div>
   </div>
@@ -399,7 +398,7 @@ let appData = {
   responsable: '',
   currentData: {
     fondDepart: FOND_DEFAUT,
-    journees: [],
+    journees: [], // { date, especeNomad, cbNomad, especeCSA, cbCSA }
     comptage: { billets: {}, pieces: {} }
   },
   historique: {},
@@ -468,13 +467,6 @@ function normaliserAppData(data) {
   return out;
 }
 
-function aDesDonnees(parsed) {
-  if (!parsed || !parsed.currentData) return false;
-  const j = parsed.currentData.journees || parsed.currentData.tickets || [];
-  const h = parsed.historique ? Object.keys(parsed.historique).length : 0;
-  return j.length > 0 || h > 0 || Boolean(parsed.responsable);
-}
-
 function saveData() {
   try {
     appData.lastSave = new Date().toISOString();
@@ -492,45 +484,19 @@ function scheduleSave() {
 }
 
 function loadData() {
-  let fallback = null;
   for (const key of [STORAGE_KEY, OLD_KEY_V3, OLD_KEY_V2]) {
     const raw = localStorage.getItem(key);
     if (!raw) continue;
     try {
       const parsed = JSON.parse(raw);
-      if (key === STORAGE_KEY && aDesDonnees(parsed)) {
+      if (parsed && parsed.currentMonth && parsed.currentData) {
         appData = normaliserAppData(parsed);
+        if (key !== STORAGE_KEY) saveData();
         return true;
-      }
-      if (!fallback && aDesDonnees(parsed)) {
-        fallback = { key, parsed };
       }
     } catch (e) { console.error('Load error on ' + key, e); }
   }
-  if (fallback) {
-    appData = normaliserAppData(fallback.parsed);
-    saveData();
-    return true;
-  }
   return false;
-}
-
-function recupererAnciennesClés(interactive = false) {
-  for (const key of [OLD_KEY_V3, OLD_KEY_V2]) {
-    const raw = localStorage.getItem(key);
-    if (!raw) continue;
-    try {
-      const parsed = JSON.parse(raw);
-      if (!aDesDonnees(parsed)) continue;
-      if (interactive && !confirm(`Récupérer les données de "${key}" vers NOMAD (v4) ?\n\nLes saisies actuelles de la v4 seront remplacées.`)) return;
-      appData = normaliserAppData(parsed);
-      saveData();
-      appliquerAppDataDansUI();
-      if (interactive) alert(`✅ Données récupérées depuis ${key} dans la catégorie NOMAD.`);
-      return;
-    } catch (e) { console.error(e); }
-  }
-  if (interactive) alert('⚠️ Aucune donnée trouvée dans carsPerier_caisse_v3 ou carsPerier_caisse_v2 sur cette origine.');
 }
 
 function updateSaveIndicator() {
@@ -577,28 +543,27 @@ function calculerTotaux(journees = appData.currentData.journees || []) {
   }, { especeNomad: 0, cbNomad: 0, especeCSA: 0, cbCSA: 0 });
 }
 
-function appliquerAppDataDansUI() {
+document.addEventListener('DOMContentLoaded', () => {
+  initBilletsPieces();
+  loadData();
   document.getElementById('periode').value = appData.currentMonth;
   document.getElementById('responsable').value = appData.responsable || '';
   document.getElementById('fondCaisse').value = appData.currentData.fondDepart ?? FOND_DEFAUT;
+  document.getElementById('ticketDate').value = todayISO();
+
   document.querySelectorAll('.nbBillet').forEach(inp => {
     inp.value = appData.currentData.comptage.billets[inp.dataset.valeur] || 0;
   });
   document.querySelectorAll('.nbPiece').forEach(inp => {
     inp.value = appData.currentData.comptage.pieces[inp.dataset.valeur] || 0;
   });
+
   renderJournees();
   calculerTickets();
   calculerComptage();
   onDateChange();
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  initBilletsPieces();
-  loadData();
-  document.getElementById('ticketDate').value = todayISO();
-  appliquerAppDataDansUI();
   updateSaveIndicator();
+
   setInterval(() => { if (appData.lastSave) updateSaveIndicator(); }, 60000);
 });
 
@@ -1092,9 +1057,16 @@ function cloturerMois() {
 }
 
 function rafraichirUI() {
-  selectedOptionIndex = 0;
+  document.getElementById('periode').value = appData.currentMonth;
+  document.getElementById('responsable').value = '';
+  document.getElementById('fondCaisse').value = appData.currentData.fondDepart;
   document.getElementById('ticketDate').value = todayISO();
-  appliquerAppDataDansUI();
+  document.querySelectorAll('.nbBillet, .nbPiece').forEach(inp => inp.value = 0);
+  renderJournees();
+  calculerTickets();
+  calculerComptage();
+  onDateChange();
+  selectedOptionIndex = 0;
   allerEtape(1);
 }
 
@@ -1120,7 +1092,13 @@ function importerJSON(event) {
       appData = normaliserAppData(parsed);
       saveData();
       rafraichirUI();
-      alert('✅ Sauvegarde importée dans la catégorie NOMAD.');
+      document.getElementById('responsable').value = appData.responsable || '';
+      document.querySelectorAll('.nbBillet').forEach(inp => inp.value = appData.currentData.comptage.billets[inp.dataset.valeur] || 0);
+      document.querySelectorAll('.nbPiece').forEach(inp => inp.value = appData.currentData.comptage.pieces[inp.dataset.valeur] || 0);
+      renderJournees();
+      calculerTickets();
+      calculerComptage();
+      alert('✅ Sauvegarde importée.');
     } catch (err) {
       alert('⚠️ Fichier invalide : ' + err.message);
     }
