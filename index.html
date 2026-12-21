@@ -365,10 +365,6 @@
     <div class="card">
       <h2>Contrôle de la caisse (temps réel)</h2>
       <div class="summary">
-        <div class="summary-item"><div class="label">Espèces Nomad</div><div class="value neutral" id="ctrlEspNomad">0,00 €</div></div>
-        <div class="summary-item"><div class="label">CB Nomad</div><div class="value neutral" id="ctrlCBNomad">0,00 €</div></div>
-        <div class="summary-item"><div class="label">Espèces CSA</div><div class="value neutral" id="ctrlEspCSA">0,00 €</div></div>
-        <div class="summary-item"><div class="label">CB CSA</div><div class="value neutral" id="ctrlCBCSA">0,00 €</div></div>
         <div class="summary-item" style="border-left-color: var(--primary);"><div class="label">Total espèces encaissées</div><div class="value neutral" id="ctrlEspecesTickets">0,00 €</div></div>
         <div class="summary-item" style="border-left-color: var(--warning);"><div class="label">+ Fond commun départ</div><div class="value neutral" id="ctrlFond">0,00 €</div></div>
         <div class="summary-item" style="border-left-color: var(--primary-dark);"><div class="label">= Espèces attendues</div><div class="value neutral" id="ctrlAttendu">0,00 €</div></div>
@@ -704,7 +700,6 @@ function enregistrerJournee() {
     return;
   }
 
-  // Plus d'alerte de décalage de mois : l'utilisateur saisit librement.
   const journee = { date, especeNomad, cbNomad, especeCSA, cbCSA };
   const idx = appData.currentData.journees.findIndex(j => j.date === date);
   if (idx >= 0) appData.currentData.journees[idx] = journee;
@@ -960,10 +955,6 @@ function calculerControle() {
   const compte = getTotalCompte();
   const ecart = compte - attendu;
 
-  document.getElementById('ctrlEspNomad').textContent = formatEUR(t.especeNomad);
-  document.getElementById('ctrlCBNomad').textContent = formatEUR(t.cbNomad);
-  document.getElementById('ctrlEspCSA').textContent = formatEUR(t.especeCSA);
-  document.getElementById('ctrlCBCSA').textContent = formatEUR(t.cbCSA);
   document.getElementById('ctrlEspecesTickets').textContent = formatEUR(totalEspeces);
   document.getElementById('ctrlFond').textContent = formatEUR(fondDepart);
   document.getElementById('ctrlAttendu').textContent = formatEUR(attendu);
